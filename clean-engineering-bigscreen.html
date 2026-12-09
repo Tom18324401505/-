@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>智慧党建 · 清廉工程大屏（高保真原型）</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    :root {
+      --red-deep: #8E0B12;
+      --red-main: #C8161D;
+      --red-bright: #E5252C;
+      --red-soft: #FFF4F2;
+      --gold-deep: #9A6700;
+      --gold-main: #D99B26;
+      --gold-light: #FDE68A;
+      --gold-cream: #FFFBEB;
+      --ink-dark: #2B1212;
+      --ink-muted: #6B5353;
+      --card-border: rgba(200, 22, 29, 0.16);
+    }
+
+    body {
+      font-family: "Microsoft YaHei", "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+      background: linear-gradient(145deg, #9C0D14 0%, #C8161D 45%, #A30E15 100%);
+      color: var(--ink-dark);
+      min-height: 100vh;
+    }
+
+    .screen-bg {
+      background:
+        radial-gradient(circle at 12% 10%, rgba(253, 230, 138, 0.16) 0%, transparent 42%),
+        radial-gradient(circle at 88% 92%, rgba(253, 230, 138, 0.14) 0%, transparent 40%),
+        linear-gradient(145deg, #9C0D14 0%, #C8161D 48%, #8F0A11 100%);
+    }
+
+    .ivory-card {
+      background: linear-gradient(180deg, #FFFFFF 0%, #FFFDFB 100%);
+      border: 1px solid var(--card-border);
+      box-shadow:
+        0 10px 28px rgba(96, 6, 10, 0.20),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      border-radius: 12px;
+    }
+
+    .gold-text-grad {
+      background: linear-gradient(180deg, #FFF7CC 0%, #F7C948 55%, #D99B26 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .title-line-left {
+      height: 2px;
+      background: linear-gradient(90deg, transparent 0%, #F5C542 100%);
+    }
+
+    .title-line-right {
+      height: 2px;
+      background: linear-gradient(90deg, #F5C542 0%, transparent 100%);
+    }
+
+    .progress-red-gold {
+      background: linear-gradient(90deg, #C8161D 0%, #E54D2E 60%, #D99B26 100%);
+    }
+
+    .tab-active {
+      background: linear-gradient(180deg, #FFE58F 0%, #F5B82E 100%);
+      color: #7A0B10;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
+    }
+
+    .tab-idle {
+      color: rgba(255, 245, 220, 0.88);
+    }
+    .tab-idle:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+    }
+
+    .news-item {
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .news-item:hover {
+      transform: translateY(-1px);
+      border-color: rgba(200, 22, 29, 0.35);
+      box-shadow: 0 4px 12px rgba(200, 22, 29, 0.08);
+    }
+  </style>
+</head>
+<body class="screen-bg m-0 p-2.5 sm:p-4 antialiased">
+  <div class="max-w-[1520px] mx-auto space-y-3">
+
+    <!-- ==================== 顶部大屏标题栏（红金风格 + 双屏Tab） ==================== -->
+    <header class="px-2 sm:px-4 py-2 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5">
+      <!-- 左侧：党徽 + 实时时钟 -->
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-9 h-9 rounded-full bg-gradient-to-br from-[#FDE68A] to-[#D99B26] p-0.5 shadow-md shrink-0 flex items-center justify-center">
+          <div class="w-full h-full rounded-full bg-[#9E0B10] flex items-center justify-center">
+            <svg viewBox="0 0 24 24" class="w-5 h-5 fill-[#FDE68A]" aria-hidden="true">
+              <path d="M12 2l2.6 5.5 6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6L3.4 8.3l6-.8L12 2z"/>
+            </svg>
+          </div>
+        </div>
+        <div id="live-clock" class="text-sm font-medium tracking-wide text-[#FDE68A] tabular-nums">
+          2026年12月07日 星期一 14:10:00
+        </div>
+      </div>
+
+      <!-- 中央：星徽装饰标题 + 双屏切换 Tab -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-2.5 sm:gap-4">
+        <div class="flex items-center gap-3 w-full sm:w-auto justify-center">
+          <div class="hidden sm:block w-16 lg:w-28 title-line-left"></div>
+          <span class="text-[#F5C542] text-sm">★</span>
+          <h1 id="screen-title" class="text-xl sm:text-2xl font-bold tracking-[0.18em] gold-text-grad whitespace-nowrap">
+            清廉工程大屏
+          </h1>
+          <span class="text-[#F5C542] text-sm">★</span>
+          <div class="hidden sm:block w-16 lg:w-28 title-line-right"></div>
+        </div>
+
+        <!-- 方案A：双屏切换器 -->
+        <div class="inline-flex items-center rounded-full p-0.5 bg-[#7A090F]/80 border border-[#F5C542]/45 backdrop-blur-sm">
+          <button id="tab-party" onclick="switchScreen('party')" class="px-3.5 py-1 rounded-full text-xs font-semibold transition-all cursor-pointer tab-idle">
+            智慧党建
+          </button>
+          <button id="tab-clean" onclick="switchScreen('clean')" class="px-3.5 py-1 rounded-full text-xs font-semibold transition-all cursor-pointer tab-active">
+            清廉工程
+          </button>
+        </div>
+      </div>
+
+      <!-- 右侧：后台入口（演示交互） -->
+      <div class="flex items-center justify-end gap-2">
+        <button onclick="openModal('后台台账联动说明', '当前大屏数据由后台「党建清廉管理」维护：\n• 廉政风险台账管理 → 驱动风险分布环形图与五阶段概念图节点数据\n• 廉政监督检查记录 → 驱动“专项督查次数 / 待整改 0 项 / 整改率 100%”\n• 廉洁责任与教育 → 驱动“清廉教育动态”与“参建各方廉洁责任落实”')" class="px-3 py-1.5 rounded-full text-xs font-medium text-[#FFF8E7] bg-white/10 hover:bg-white/20 border border-[#F5C542]/40 transition-colors cursor-pointer flex items-center gap-1.5">
+          <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 stroke-current fill-none" stroke-width="2"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+          <span>后台管理</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ============================================================
+         屏幕一：清廉工程大屏（核心高保真设计）
+         ============================================================ -->
+    <main id="screen-clean" class="space-y-3.5">
+
+      <!-- 上半区：左 6 列（宣传主视觉 + 核心指标） + 右 6 列（清廉教育动态与阳光监督） -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5">
+
+        <!-- 左上（6列）：清廉工程宣传主视觉区 -->
+        <section class="lg:col-span-6 ivory-card p-3.5 sm:p-4 flex flex-col justify-between gap-3 relative overflow-hidden">
+          <!-- 主视觉画幅 -->
+          <div class="relative rounded-xl overflow-hidden border border-[#F5C542]/35 bg-gradient-to-br from-[#FFF9F5] via-[#FFFFFF] to-[#FFF2E8] min-h-[250px] flex flex-col justify-between p-4 sm:p-5">
+            <!-- 背景装饰 SVG（红金绸带 + 水利大坝剪影 + 清廉盾牌莲花徽章） -->
+            <svg viewBox="0 0 720 260" class="absolute inset-0 w-full h-full object-cover pointer-events-none" preserveAspectRatio="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="ribbonRed" x1="0" y1="0" x2="1" y2="0.4">
+                  <stop offset="0%" stop-color="#9E0B10" />
+                  <stop offset="50%" stop-color="#D61F26" />
+                  <stop offset="100%" stop-color="#E84A38" />
+                </linearGradient>
+                <linearGradient id="goldSilk" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#FDE68A" stop-opacity="0.1" />
+                  <stop offset="50%" stop-color="#F5C542" stop-opacity="0.65" />
+                  <stop offset="100%" stop-color="#D99B26" stop-opacity="0.2" />
+                </linearGradient>
+                <radialGradient id="sunGlow" cx="25%" cy="45%" r="55%">
+                  <stop offset="0%" stop-color="#FDE68A" stop-opacity="0.45" />
+                  <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+              <rect width="720" height="260" fill="url(#sunGlow)" />
+              <!-- 远景城市与水利枢纽浅金剪影 -->
+              <path d="M0,185 L45,185 L45,140 L68,140 L68,185 L95,185 L95,115 L118,115 L118,185 L155,185 L155,152 L210,152 L235,168 L280,168 L310,148 L360,148 L390,175 L460,175 L495,138 L525,138 L525,175 L580,175 L610,122 L638,122 L638,175 L720,175 L720,260 L0,260 Z" fill="#F3D6B6" fill-opacity="0.28" />
+              <!-- 飘逸红金绸带 -->
+              <path d="M-20,210 C120,165 260,238 430,202 C560,175 650,152 740,182 L740,265 L-20,265 Z" fill="url(#ribbonRed)" />
+              <path d="M-20,224 C140,188 280,248 450,214 C575,188 660,168 740,194 L740,225 C640,192 540,214 420,234 C250,262 120,208 -20,242 Z" fill="url(#goldSilk)" />
+              <!-- 飞翔白鸽/飞燕剪影 -->
+              <path d="M610,32 C618,26 626,28 632,34 C625,33 619,35 614,39 C613,35 612,33 610,32 Z" fill="#D61F26" fill-opacity="0.7" />
+              <path d="M645,46 C651,42 657,43 661,48 C656,47 651,48 648,51 C647,48 646,47 645,46 Z" fill="#D99B26" fill-opacity="0.75" />
+            </svg>
+
+            <!-- 前景主视觉内容：左侧金色廉洁底座徽章 + 右侧主题书法标语 -->
+            <div class="relative z-10 flex flex-col sm:flex-row items-center gap-5 my-auto">
+              <!-- 左侧立体金盾莲花底座 -->
+              <div class="w-36 h-36 sm:w-40 sm:h-40 shrink-0 flex items-center justify-center">
+                <svg viewBox="0 0 180 180" class="w-full h-full drop-shadow-lg" aria-label="清廉护航金盾徽章">
+                  <defs>
+                    <linearGradient id="goldMedal" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#FFF2B2" />
+                      <stop offset="45%" stop-color="#F5C542" />
+                      <stop offset="100%" stop-color="#B7791F" />
+                    </linearGradient>
+                    <linearGradient id="redCore" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#E5252C" />
+                      <stop offset="100%" stop-color="#9E0B10" />
+                    </linearGradient>
+                  </defs>
+                  <!-- 底座阶梯 -->
+                  <ellipse cx="90" cy="152" rx="68" ry="13" fill="url(#goldMedal)" opacity="0.95" />
+                  <ellipse cx="90" cy="144" rx="54" ry="10" fill="#B7791F" />
+                  <ellipse cx="90" cy="141" rx="52" ry="9" fill="url(#goldMedal)" />
+                  <!-- 盾牌外廓 -->
+                  <path d="M90 22 L142 42 V86 C142 117 118 136 90 146 C62 136 38 117 38 86 V42 L90 22 Z" fill="url(#goldMedal)" stroke="#FFF7D6" stroke-width="2" />
+                  <path d="M90 30 L134 47 V85 C134 111 113 128 90 137 C67 128 46 111 46 85 V47 L90 30 Z" fill="url(#redCore)" />
+                  <!-- 盾内金色清莲与天平意象 -->
+                  <path d="M90 48 C96 60 102 72 90 88 C78 72 84 60 90 48 Z" fill="url(#goldMedal)" />
+                  <path d="M90 88 C77 82 68 72 67 60 C77 65 85 74 90 88 Z" fill="url(#goldMedal)" opacity="0.92" />
+                  <path d="M90 88 C103 82 112 72 113 60 C103 65 95 74 90 88 Z" fill="url(#goldMedal)" opacity="0.92" />
+                  <!-- 水波纹基座 -->
+                  <path d="M62 98 Q76 92 90 98 T118 98" fill="none" stroke="#FDE68A" stroke-width="3" stroke-linecap="round" />
+                  <path d="M68 108 Q79 103 90 108 T112 108" fill="none" stroke="#FDE68A" stroke-width="2.5" stroke-linecap="round" opacity="0.85" />
+                </svg>
+              </div>
+
+              <!-- 右侧主标题与三大防线 -->
+              <div class="flex-1 text-center sm:text-left space-y-2.5">
+                <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#C8161D]/10 border border-[#C8161D]/25 text-xs font-semibold text-[#B71C1C]">
+                  <span>清廉水利 · 阳光工程</span>
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-extrabold tracking-wider text-[#C8161D]" style="text-shadow: 0 1px 0 rgba(255,255,255,0.9);">
+                  清风润水利 &nbsp; 廉洁筑精品
+                </h2>
+                <p class="text-xs sm:text-sm font-medium text-[#8C5811] tracking-wide">
+                  坚持党建引领 &nbsp;·&nbsp; 严控工程廉政风险 &nbsp;·&nbsp; 打造阳光示范工程
+                </p>
+                <div class="flex items-center justify-center sm:justify-start gap-2 text-[#C8161D] text-xs pt-0.5">
+                  <span>★</span><span>★</span><span>★</span>
+                  <span class="h-px w-20 bg-gradient-to-r from-[#C8161D]/50 to-transparent"></span>
+                </div>
+
+                <!-- 三大核心理念（呼应原党建大屏3图标风格） -->
+                <div class="grid grid-cols-3 gap-2 pt-1">
+                  <div class="flex items-center gap-2 bg-white/90 border border-[#F5C542]/45 rounded-lg px-2.5 py-1.5 shadow-sm">
+                    <span class="w-7 h-7 rounded-full bg-[#FFF0F0] border border-[#C8161D]/25 flex items-center justify-center text-[#C8161D] shrink-0">
+                      <svg viewBox="0 0 24 24" class="w-4 h-4 stroke-current fill-none" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg>
+                    </span>
+                    <div class="min-w-0 text-left">
+                      <div class="text-xs font-bold text-[#2B1212] truncate">工程优质</div>
+                      <div class="text-xs text-[#7A6060] truncate">严守质量底线</div>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-2 bg-white/90 border border-[#F5C542]/45 rounded-lg px-2.5 py-1.5 shadow-sm">
+                    <span class="w-7 h-7 rounded-full bg-[#FFF0F0] border border-[#C8161D]/25 flex items-center justify-center text-[#C8161D] shrink-0">
+                      <svg viewBox="0 0 24 24" class="w-4 h-4 stroke-current fill-none" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9 10h6M9 14h6"/></svg>
+                    </span>
+                    <div class="min-w-0 text-left">
+                      <div class="text-xs font-bold text-[#2B1212] truncate">资金安全</div>
+                      <div class="text-xs text-[#7A6060] truncate">阳光计量支付</div>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-2 bg-white/90 border border-[#F5C542]/45 rounded-lg px-2.5 py-1.5 shadow-sm">
+                    <span class="w-7 h-7 rounded-full bg-[#FFF0F0] border border-[#C8161D]/25 flex items-center justify-center text-[#C8161D] shrink-0">
+                      <svg viewBox="0 0 24 24" class="w-4 h-4 stroke-current fill-none" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m16 11 2 2 4-4"/></svg>
+                    </span>
+                    <div class="min-w-0 text-left">
+                      <div class="text-xs font-bold text-[#2B1212] truncate">干部廉洁</div>
+                      <div class="text-xs text-[#7A6060] truncate">清风正气护航</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 底部 4 个精简核心统计卡（包含督查统计项） -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            <div class="rounded-lg border border-[#C8161D]/15 bg-[#FFF9F7] px-3 py-2.5 flex items-center justify-between">
+              <div>
+                <div class="text-xs text-[#6B5353]">识别风险点</div>
+                <div class="text-xl font-bold text-[#C8161D] tabular-nums mt-0.5">24 <span class="text-xs font-normal text-[#6B5353]">项</span></div>
+              </div>
+              <span class="w-8 h-8 rounded-full bg-[#C8161D]/10 text-[#C8161D] flex items-center justify-center">
+                <svg viewBox="0 0 24 24" class="w-4 h-4 stroke-current fill-none" stroke-width="2"><path d="M12 9v4M12 17h.01"/><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/></svg>
+              </span>
+            </div>
+
+            <div class="rounded-lg border border-[#C8161D]/15 bg-[#FFF9F7] px-3 py-2.5 flex items-center justify-between">
+              <div>
+                <div class="text-xs text-[#6B5353]">措施落实率</div>
+                <div class="text-xl font-bold text-[#C8161D] tabular-nums mt-0.5">100<span class="text-xs font-normal">%</span></div>
+              </div>
+              <span class="w-8 h-8 rounded-full bg-[#D99B26]/15 text-[#B45309] flex items-center justify-center">
+                <svg viewBox="0 0 24 24" class="w-4 h-4 stroke-current fill-none" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+              </span>
+            </div>
+
+            <div class="rounded-lg border border-[#C8161D]/15 bg-[#FFF9F7] px-3 py-2.5 flex items-center justify-between">
+              <div>
+                <div class="text-xs text-[#6B5353]">廉洁承诺率</div>
+                <div class="text-xl font-bold text-[#C8161D] tabular-nums mt-0.5">100<span class="text-xs font-normal">%</span></div>
+              </div>
+              <span class="w-8 h-8 rounded-full bg-[#D99B26]/15 text-[#B45309] flex items-center justify-center">
+                <svg viewBox="0 0 24 24" class="w-4 h-4 stroke-current fill-none" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="m9 15 2 2 4-4"/></svg>
+              </span>
+            </div>
+
+            <div class="rounded-lg border border-[#15803D]/25 bg-[#F2FBF5] px-3 py-2.5 flex items-center justify-between">
+              <div>
+                <div class="text-xs text-[#166534] font-medium">督查待整改</div>
+                <div class="text-xl font-bold text-[#15803D] tabular-nums mt-0.5">0 <span class="text-xs font-normal text-[#4B6353]">项 (已查12次)</span></div>
+              </div>
+              <span class="w-8 h-8 rounded-full bg-[#15803D]/12 text-[#15803D] flex items-center justify-center">
+                <svg viewBox="0 0 24 24" class="w-4 h-4 stroke-current fill-none" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+              </span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 右上（6列）：清廉教育动态与阳光监督 -->
+        <section class="lg:col-span-6 ivory-card p-3.5 sm:p-4 flex flex-col justify-between gap-3">
+          <div class="space-y-2.5">
+            <!-- 标题栏 -->
+            <div class="flex items-center justify-between border-b border-[#C8161D]/12 pb-2">
+              <div class="flex items-center gap-2">
+                <span class="w-5 h-5 rounded bg-[#C8161D]/10 text-[#C8161D] flex items-center justify-center">
+                  <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 stroke-current fill-none" stroke-width="2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+                </span>
+                <h3 class="text-base font-bold text-[#2B1212]">清廉教育动态与阳光监督</h3>
+              </div>
+              <button onclick="openModal('清廉教育动态台账', '已收录 12 条清廉专题活动记录，均同步自后台「党建清廉管理 → 廉洁责任与教育」。')" class="text-xs font-medium text-[#C8161D] hover:underline cursor-pointer">
+                更多 →
+              </button>
+            </div>
+
+            <!-- 3条带精美缩略图的动态卡片（对齐原党建大屏右上角） -->
+            <div class="space-y-2">
+              <!-- 动态 1 -->
+              <div onclick="openModal('开展工地“廉洁自律·警钟长鸣”专题警示教育会', '活动日期：2026-11-20\n参与对象：项目公司全体人员、各参建单位关键岗位代表\n活动摘要：围绕水利工程建设领域常见廉政风险开展专题警示教育，重申工程变更、计量支付、物资验收等廉洁纪律要求。')" class="news-item cursor-pointer flex items-center gap-3 p-2 rounded-lg border border-[#C8161D]/10 bg-[#FFFCFA]">
+                <!-- 定制缩略图 SVG 1 -->
+                <svg viewBox="0 0 120 72" class="w-24 h-14 rounded-md shrink-0 border border-[#C8161D]/15" aria-hidden="true">
+                  <rect width="120" height="72" fill="#FFF1EE"/>
+                  <rect x="0" y="0" width="120" height="22" fill="#C8161D"/>
+                  <text x="60" y="15" text-anchor="middle" fill="#FDE68A" font-size="12" font-weight="bold">警示教育</text>
+                  <rect x="14" y="29" width="92" height="33" rx="3" fill="#FFFFFF" stroke="#E5B8B8"/>
+                  <circle cx="35" cy="42" r="6" fill="#C8161D" opacity="0.85"/>
+                  <circle cx="60" cy="42" r="6" fill="#D99B26" opacity="0.85"/>
+                  <circle cx="85" cy="42" r="6" fill="#C8161D" opacity="0.85"/>
+                  <rect x="24" y="52" width="72" height="5" rx="2" fill="#F3D6B6"/>
+                </svg>
+                <div class="min-w-0 flex-1 space-y-1">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-sm font-semibold text-[#2B1212] truncate">开展工地“廉洁自律·警钟长鸣”专题警示教育会</span>
+                    <span class="text-xs font-semibold text-[#C8161D] tabular-nums shrink-0">11-20</span>
+                  </div>
+                  <p class="text-xs text-[#6B5353] truncate">组织项目公司及参建单位关键岗位开展警示教育，筑牢工地廉洁思想防线。</p>
+                </div>
+              </div>
+
+              <!-- 动态 2 -->
+              <div onclick="openModal('参建四方签订工程建设廉政责任状暨集体廉政谈话', '活动日期：2026-10-18\n参与单位：建设单位、施工总包、工程监理、勘察设计\n活动摘要：明确工程建设全周期四方廉政责任边界，实现重点岗位廉洁承诺书签署率 100%。')" class="news-item cursor-pointer flex items-center gap-3 p-2 rounded-lg border border-[#C8161D]/10 bg-[#FFFCFA]">
+                <!-- 定制缩略图 SVG 2 -->
+                <svg viewBox="0 0 120 72" class="w-24 h-14 rounded-md shrink-0 border border-[#C8161D]/15" aria-hidden="true">
+                  <rect width="120" height="72" fill="#FFF7E8"/>
+                  <rect x="10" y="10" width="100" height="52" rx="4" fill="#FFFFFF" stroke="#D99B26" stroke-width="1.5"/>
+                  <rect x="18" y="18" width="52" height="6" rx="2" fill="#C8161D"/>
+                  <rect x="18" y="29" width="84" height="4" rx="2" fill="#E5D5C5"/>
+                  <rect x="18" y="37" width="70" height="4" rx="2" fill="#E5D5C5"/>
+                  <circle cx="92" cy="48" r="9" fill="#C8161D" fill-opacity="0.15" stroke="#C8161D" stroke-width="1.5"/>
+                  <path d="M88 48l3 3 5-5" fill="none" stroke="#C8161D" stroke-width="1.8"/>
+                </svg>
+                <div class="min-w-0 flex-1 space-y-1">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-sm font-semibold text-[#2B1212] truncate">参建四方签订工程建设廉政责任状暨集体廉政谈话</span>
+                    <span class="text-xs font-semibold text-[#C8161D] tabular-nums shrink-0">10-18</span>
+                  </div>
+                  <p class="text-xs text-[#6B5353] truncate">压实建设、施工、监理、设计四方廉政责任边界，建立廉洁联建共防机制。</p>
+                </div>
+              </div>
+
+              <!-- 动态 3 -->
+              <div onclick="openModal('组织观看水利工程领域违纪违法典型案例警示片', '活动日期：2026-09-12\n活动摘要：以案促改、以案明纪，围绕招投标、隐蔽工程验收、变更签证等环节开展红线警示。')" class="news-item cursor-pointer flex items-center gap-3 p-2 rounded-lg border border-[#C8161D]/10 bg-[#FFFCFA]">
+                <!-- 定制缩略图 SVG 3 -->
+                <svg viewBox="0 0 120 72" class="w-24 h-14 rounded-md shrink-0 border border-[#C8161D]/15" aria-hidden="true">
+                  <rect width="120" height="72" fill="#9E0B10"/>
+                  <rect x="8" y="8" width="104" height="56" rx="4" fill="#B71C1C" stroke="#F5C542" stroke-width="1.2"/>
+                  <text x="60" y="34" text-anchor="middle" fill="#FDE68A" font-size="13" font-weight="bold">以案明纪</text>
+                  <text x="60" y="52" text-anchor="middle" fill="#FFFFFF" font-size="12">守牢廉洁底线</text>
+                </svg>
+                <div class="min-w-0 flex-1 space-y-1">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-sm font-semibold text-[#2B1212] truncate">组织观看水利工程领域违纪违法典型案例警示片</span>
+                    <span class="text-xs font-semibold text-[#C8161D] tabular-nums shrink-0">09-12</span>
+                  </div>
+                  <p class="text-xs text-[#6B5353] truncate">以案促改、以案明纪，强化工程招标、变更签证及资金支付纪律意识。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 阳光监督举报条 -->
+          <div class="rounded-xl border border-[#D99B26]/45 bg-gradient-to-r from-[#FFF8EB] via-[#FFFDF7] to-[#FFF2EE] p-2.5 sm:px-3.5 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <!-- 高精度几何 QR 码 SVG -->
+              <svg viewBox="0 0 48 48" class="w-12 h-12 rounded border border-[#C8161D]/25 bg-white p-1 shrink-0" aria-label="阳光监督二维码">
+                <rect x="4" y="4" width="14" height="14" fill="none" stroke="#9E0B10" stroke-width="2.5"/>
+                <rect x="8" y="8" width="6" height="6" fill="#9E0B10"/>
+                <rect x="30" y="4" width="14" height="14" fill="none" stroke="#9E0B10" stroke-width="2.5"/>
+                <rect x="34" y="8" width="6" height="6" fill="#9E0B10"/>
+                <rect x="4" y="30" width="14" height="14" fill="none" stroke="#9E0B10" stroke-width="2.5"/>
+                <rect x="8" y="34" width="6" height="6" fill="#9E0B10"/>
+                <rect x="22" y="6" width="4" height="4" fill="#9E0B10"/>
+                <rect x="22" y="14" width="4" height="6" fill="#9E0B10"/>
+                <rect x="6" y="22" width="6" height="4" fill="#9E0B10"/>
+                <rect x="16" y="22" width="10" height="4" fill="#C8161D"/>
+                <rect x="30" y="22" width="6" height="4" fill="#9E0B10"/>
+                <rect x="40" y="22" width="4" height="8" fill="#9E0B10"/>
+                <rect x="22" y="28" width="6" height="6" fill="#D99B26"/>
+                <rect x="32" y="32" width="4" height="12" fill="#9E0B10"/>
+                <rect x="38" y="36" width="6" height="8" fill="#9E0B10"/>
+                <rect x="22" y="38" width="6" height="6" fill="#9E0B10"/>
+              </svg>
+              <div class="min-w-0 space-y-0.5">
+                <div class="flex items-center gap-2">
+                  <span class="text-sm font-bold text-[#9E0B10]">码上监督 · 阳光举报平台</span>
+                  <span class="px-1.5 py-0.5 rounded text-xs font-medium bg-[#C8161D]/10 text-[#C8161D]">全员可扫</span>
+                </div>
+                <div class="text-xs text-[#6B5353] truncate">
+                  监督专线：0578-8886123 &nbsp;|&nbsp; 纪委邮箱：qianzheng@water-proj.gov.cn
+                </div>
+              </div>
+            </div>
+            <button onclick="openModal('码上监督 · 阳光举报通道', '支持手机微信扫码直达项目清廉监督微平台，可匿名反馈工程招投标、变更签证、材料验收及作风纪律等问题，由纪检小组直办保密受理。')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#C8161D] text-white hover:bg-[#A61117] transition-colors cursor-pointer shrink-0">
+              监督说明
+            </button>
+          </div>
+        </section>
+      </div>
+
+      <!-- 下半区：左 3 列（风险结构与督查统计） + 中 5 列（关键环节风险管控概念图） + 右 4 列（参建责任落实） -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5">
+
+        <!-- 下左（3列）：风险结构与督查统计 -->
+        <section class="lg:col-span-3 ivory-card p-3.5 sm:p-4 flex flex-col justify-between gap-3">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between border-b border-[#C8161D]/12 pb-2">
+              <div class="flex items-center gap-2">
+                <span class="w-5 h-5 rounded bg-[#C8161D]/10 text-[#C8161D] flex items-center justify-center">
+                  <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 stroke-current fill-none" stroke-width="2"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg>
+                </span>
+                <h3 class="text-base font-bold text-[#2B1212]">风险结构与督查统计</h3>
+              </div>
+              <button onclick="openModal('廉政监督检查记录摘要', '本年度累计开展专项督查及例行巡查 12 次：\n• 2026-12-03 第四季度资金支付专项督查：正常（0问题）\n• 2026-11-18 设计变更与现场签证巡查：正常（0问题）\n• 2026-10-25 物资采购比价及进场抽查：正常（0问题）\n当前待整改事项：0 项，闭环率：100%。')" class="text-xs font-medium text-[#C8161D] hover:underline cursor-pointer">
+                记录 →
+              </button>
+            </div>
+
+            <!-- 环形图 + 图例 -->
+            <div class="flex items-center gap-4 py-1">
+              <div class="relative w-24 h-24 shrink-0">
+                <svg viewBox="0 0 100 100" class="w-full h-full -rotate-90" aria-label="风险等级分布环形图">
+                  <!-- 周长 2*pi*38 ≈ 238.76 -->
+                  <circle cx="50" cy="50" r="38" fill="none" stroke="#F4ECEA" stroke-width="12" />
+                  <!-- 低风险 11/24 = 45.83% -> 109.4 -->
+                  <circle cx="50" cy="50" r="38" fill="none" stroke="#16A34A" stroke-width="12" stroke-dasharray="109.4 238.76" stroke-dashoffset="0" />
+                  <!-- 中风险 9/24 = 37.5% -> 89.5 -->
+                  <circle cx="50" cy="50" r="38" fill="none" stroke="#D97706" stroke-width="12" stroke-dasharray="89.5 238.76" stroke-dashoffset="-109.4" />
+                  <!-- 高风险 4/24 = 16.67% -> 39.8 -->
+                  <circle cx="50" cy="50" r="38" fill="none" stroke="#C8161D" stroke-width="12" stroke-dasharray="39.8 238.76" stroke-dashoffset="-198.9" />
+                </svg>
+                <div class="absolute inset-0 flex flex-col items-center justify-center">
+                  <span class="text-lg font-extrabold text-[#2B1212] tabular-nums leading-none">24</span>
+                  <span class="text-xs text-[#6B5353] mt-0.5">风险点</span>
+                </div>
+              </div>
+
+              <div class="flex-1 space-y-2 text-xs">
+                <div class="flex items-center justify-between">
+                  <span class="flex items-center gap-1.5 text-[#2B1212]"><span class="w-2.5 h-2.5 rounded-sm bg-[#C8161D] inline-block"></span>高风险点</span>
+                  <span class="font-bold tabular-nums text-[#C8161D]">4 项</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="flex items-center gap-1.5 text-[#2B1212]"><span class="w-2.5 h-2.5 rounded-sm bg-[#D97706] inline-block"></span>中风险点</span>
+                  <span class="font-bold tabular-nums text-[#B45309]">9 项</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="flex items-center gap-1.5 text-[#2B1212]"><span class="w-2.5 h-2.5 rounded-sm bg-[#16A34A] inline-block"></span>低风险点</span>
+                  <span class="font-bold tabular-nums text-[#15803D]">11 项</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 督查整改正向统计项 -->
+          <div class="rounded-lg border border-[#D99B26]/35 bg-[#FFF9F4] p-2.5 grid grid-cols-3 gap-1 text-center">
+            <div>
+              <div class="text-xs text-[#6B5353]">专项督查</div>
+              <div class="text-base font-extrabold text-[#C8161D] tabular-nums mt-0.5">12 <span class="text-xs font-normal">次</span></div>
+            </div>
+            <div class="border-x border-[#C8161D]/15">
+              <div class="text-xs text-[#6B5353]">待整改</div>
+              <div class="text-base font-extrabold text-[#15803D] tabular-nums mt-0.5">0 <span class="text-xs font-normal">项</span></div>
+            </div>
+            <div>
+              <div class="text-xs text-[#6B5353]">整改闭环</div>
+              <div class="text-base font-extrabold text-[#B45309] tabular-nums mt-0.5">100%</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 下中（5列）：建设过程关键环节廉政风险管控（红金概念图） -->
+        <section class="lg:col-span-5 ivory-card p-3.5 sm:p-4 flex flex-col justify-between gap-2.5">
+          <div class="flex items-center justify-between border-b border-[#C8161D]/12 pb-2">
+            <div class="flex items-center gap-2">
+              <span class="w-5 h-5 rounded bg-[#C8161D]/10 text-[#C8161D] flex items-center justify-center">
+                <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 stroke-current fill-none" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+              </span>
+              <h3 class="text-base font-bold text-[#2B1212]">建设过程关键环节廉政风险管控</h3>
+            </div>
+            <span class="px-2 py-0.5 rounded-full text-xs font-medium bg-[#FFF4E5] text-[#B45309] border border-[#D99B26]/35">全周期管控体系</span>
+          </div>
+
+          <!-- 红金主题矢量概念图 -->
+          <div class="rounded-xl border border-[#C8161D]/12 bg-gradient-to-b from-[#FFFBF7] to-[#FFF6F2] p-2 overflow-x-auto my-auto">
+            <svg viewBox="0 0 560 206" class="w-full min-w-[460px] h-auto block" role="img" aria-label="建设过程关键环节廉政风险管控概念图">
+              <defs>
+                <linearGradient id="topBarGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#9E0B10" />
+                  <stop offset="50%" stop-color="#C8161D" />
+                  <stop offset="100%" stop-color="#9E0B10" />
+                </linearGradient>
+                <linearGradient id="stageCardBg" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#FFFFFF" />
+                  <stop offset="100%" stop-color="#FFF7F4" />
+                </linearGradient>
+                <linearGradient id="focusCardBg" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#FFFDF5" />
+                  <stop offset="100%" stop-color="#FFF3D6" />
+                </linearGradient>
+              </defs>
+
+              <!-- 顶部贯通监督横幅 -->
+              <rect x="12" y="8" width="536" height="28" rx="6" fill="url(#topBarGrad)" />
+              <text x="280" y="26" text-anchor="middle" fill="#FDE68A" font-size="12" font-weight="700" letter-spacing="1">
+                ★ 全周期纪检监督贯通 · 五大关键建设环节动态受控 ★
+              </text>
+
+              <!-- 连接引线 -->
+              <line x1="62" y1="36" x2="62" y2="50" stroke="#D99B26" stroke-width="1.5" stroke-dasharray="3 2" />
+              <line x1="171" y1="36" x2="171" y2="50" stroke="#D99B26" stroke-width="1.5" stroke-dasharray="3 2" />
+              <line x1="280" y1="36" x2="280" y2="50" stroke="#D99B26" stroke-width="1.5" stroke-dasharray="3 2" />
+              <line x1="389" y1="36" x2="389" y2="50" stroke="#D99B26" stroke-width="1.5" stroke-dasharray="3 2" />
+              <line x1="498" y1="36" x2="498" y2="50" stroke="#D99B26" stroke-width="1.5" stroke-dasharray="3 2" />
+
+              <!-- 节点 1：招投标 -->
+              <rect x="14" y="50" width="96" height="90" rx="8" fill="url(#stageCardBg)" stroke="#E4B7B2" stroke-width="1.5" />
+              <circle cx="62" cy="67" r="10" fill="#C8161D" />
+              <text x="62" y="71" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="700">1</text>
+              <text x="62" y="92" text-anchor="middle" fill="#2B1212" font-size="12" font-weight="700">招投标</text>
+              <text x="62" y="109" text-anchor="middle" fill="#6B5353" font-size="12">风险点 5项</text>
+              <rect x="34" y="116" width="56" height="18" rx="9" fill="#DCFCE7" />
+              <text x="62" y="129" text-anchor="middle" fill="#15803D" font-size="12" font-weight="600">受控</text>
+
+              <!-- 箭头 1->2 -->
+              <path d="M111 95 L121 95" stroke="#D99B26" stroke-width="2" />
+              <polygon points="118,91 124,95 118,99" fill="#D99B26" />
+
+              <!-- 节点 2：变更签证（重点管控） -->
+              <rect x="123" y="50" width="96" height="90" rx="8" fill="url(#focusCardBg)" stroke="#D99B26" stroke-width="1.8" />
+              <circle cx="171" cy="67" r="10" fill="#D97706" />
+              <text x="171" y="71" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="700">2</text>
+              <text x="171" y="92" text-anchor="middle" fill="#2B1212" font-size="12" font-weight="700">变更签证</text>
+              <text x="171" y="109" text-anchor="middle" fill="#6B5353" font-size="12">风险点 6项</text>
+              <rect x="135" y="116" width="72" height="18" rx="9" fill="#FEF3C7" />
+              <text x="171" y="129" text-anchor="middle" fill="#B45309" font-size="12" font-weight="600">重点管控</text>
+
+              <!-- 箭头 2->3 -->
+              <path d="M220 95 L230 95" stroke="#D99B26" stroke-width="2" />
+              <polygon points="227,91 233,95 227,99" fill="#D99B26" />
+
+              <!-- 节点 3：物资采购 -->
+              <rect x="232" y="50" width="96" height="90" rx="8" fill="url(#stageCardBg)" stroke="#E4B7B2" stroke-width="1.5" />
+              <circle cx="280" cy="67" r="10" fill="#C8161D" />
+              <text x="280" y="71" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="700">3</text>
+              <text x="280" y="92" text-anchor="middle" fill="#2B1212" font-size="12" font-weight="700">物资采购</text>
+              <text x="280" y="109" text-anchor="middle" fill="#6B5353" font-size="12">风险点 4项</text>
+              <rect x="252" y="116" width="56" height="18" rx="9" fill="#DCFCE7" />
+              <text x="280" y="129" text-anchor="middle" fill="#15803D" font-size="12" font-weight="600">受控</text>
+
+              <!-- 箭头 3->4 -->
+              <path d="M329 95 L339 95" stroke="#D99B26" stroke-width="2" />
+              <polygon points="336,91 342,95 336,99" fill="#D99B26" />
+
+              <!-- 节点 4：计量支付（重点管控） -->
+              <rect x="341" y="50" width="96" height="90" rx="8" fill="url(#focusCardBg)" stroke="#D99B26" stroke-width="1.8" />
+              <circle cx="389" cy="67" r="10" fill="#D97706" />
+              <text x="389" y="71" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="700">4</text>
+              <text x="389" y="92" text-anchor="middle" fill="#2B1212" font-size="12" font-weight="700">计量支付</text>
+              <text x="389" y="109" text-anchor="middle" fill="#6B5353" font-size="12">风险点 5项</text>
+              <rect x="353" y="116" width="72" height="18" rx="9" fill="#FEF3C7" />
+              <text x="389" y="129" text-anchor="middle" fill="#B45309" font-size="12" font-weight="600">重点管控</text>
+
+              <!-- 箭头 4->5 -->
+              <path d="M438 95 L448 95" stroke="#D99B26" stroke-width="2" />
+              <polygon points="445,91 451,95 445,99" fill="#D99B26" />
+
+              <!-- 节点 5：质量验收 -->
+              <rect x="450" y="50" width="96" height="90" rx="8" fill="url(#stageCardBg)" stroke="#E4B7B2" stroke-width="1.5" />
+              <circle cx="498" cy="67" r="10" fill="#C8161D" />
+              <text x="498" y="71" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="700">5</text>
+              <text x="498" y="92" text-anchor="middle" fill="#2B1212" font-size="12" font-weight="700">质量验收</text>
+              <text x="498" y="109" text-anchor="middle" fill="#6B5353" font-size="12">风险点 4项</text>
+              <rect x="470" y="116" width="56" height="18" rx="9" fill="#DCFCE7" />
+              <text x="498" y="129" text-anchor="middle" fill="#15803D" font-size="12" font-weight="600">受控</text>
+
+              <!-- 底部三道防线支撑底座 -->
+              <rect x="14" y="156" width="170" height="36" rx="6" fill="#FFFFFF" stroke="#E4B7B2" stroke-width="1.2" />
+              <text x="99" y="178" text-anchor="middle" fill="#9E0B10" font-size="12" font-weight="600">事前 · 风险排查建档</text>
+
+              <rect x="195" y="156" width="170" height="36" rx="6" fill="#FFFFFF" stroke="#D99B26" stroke-width="1.2" />
+              <text x="280" y="178" text-anchor="middle" fill="#9A6700" font-size="12" font-weight="600">事中 · 节点留痕联审</text>
+
+              <rect x="376" y="156" width="170" height="36" rx="6" fill="#FFFFFF" stroke="#E4B7B2" stroke-width="1.2" />
+              <text x="461" y="178" text-anchor="middle" fill="#9E0B10" font-size="12" font-weight="600">事后 · 督查闭环销号</text>
+            </svg>
+          </div>
+        </section>
+
+        <!-- 下右（4列）：参建各方廉洁责任落实 -->
+        <section class="lg:col-span-4 ivory-card p-3.5 sm:p-4 flex flex-col justify-between gap-3">
+          <div class="flex items-center justify-between border-b border-[#C8161D]/12 pb-2">
+            <div class="flex items-center gap-2">
+              <span class="w-5 h-5 rounded bg-[#C8161D]/10 text-[#C8161D] flex items-center justify-center">
+                <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 stroke-current fill-none" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </span>
+              <h3 class="text-base font-bold text-[#2B1212]">参建各方廉洁责任落实</h3>
+            </div>
+            <button onclick="openModal('参建各方廉洁承诺台账', '项目公司及施工、监理、设计共 4 家参建单位，32 个关键岗位人员已 100% 签署《工程建设廉洁承诺书》并归档电子件。')" class="text-xs font-medium text-[#C8161D] hover:underline cursor-pointer">
+              更多 →
+            </button>
+          </div>
+
+          <div class="space-y-3 flex-1 flex flex-col justify-center">
+            <!-- 单位 1 -->
+            <div class="rounded-lg border border-[#C8161D]/10 bg-[#FFFCFA] px-3 py-2 space-y-1.5">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-semibold text-[#2B1212]">建设单位（项目公司）</span>
+                <div class="flex items-center gap-2">
+                  <span class="text-[#6B5353] tabular-nums">10 / 10人</span>
+                  <span class="px-1.5 py-0.5 rounded bg-[#DCFCE7] text-[#15803D] font-semibold">100%</span>
+                </div>
+              </div>
+              <div class="h-2 rounded-full bg-[#F5E6E4] overflow-hidden">
+                <div class="h-full rounded-full progress-red-gold w-full"></div>
+              </div>
+            </div>
+
+            <!-- 单位 2 -->
+            <div class="rounded-lg border border-[#C8161D]/10 bg-[#FFFCFA] px-3 py-2 space-y-1.5">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-semibold text-[#2B1212]">施工总包单位</span>
+                <div class="flex items-center gap-2">
+                  <span class="text-[#6B5353] tabular-nums">12 / 12人</span>
+                  <span class="px-1.5 py-0.5 rounded bg-[#DCFCE7] text-[#15803D] font-semibold">100%</span>
+                </div>
+              </div>
+              <div class="h-2 rounded-full bg-[#F5E6E4] overflow-hidden">
+                <div class="h-full rounded-full progress-red-gold w-full"></div>
+              </div>
+            </div>
+
+            <!-- 单位 3 -->
+            <div class="rounded-lg border border-[#C8161D]/10 bg-[#FFFCFA] px-3 py-2 space-y-1.5">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-semibold text-[#2B1212]">工程监理单位</span>
+                <div class="flex items-center gap-2">
+                  <span class="text-[#6B5353] tabular-nums">6 / 6人</span>
+                  <span class="px-1.5 py-0.5 rounded bg-[#DCFCE7] text-[#15803D] font-semibold">100%</span>
+                </div>
+              </div>
+              <div class="h-2 rounded-full bg-[#F5E6E4] overflow-hidden">
+                <div class="h-full rounded-full progress-red-gold w-full"></div>
+              </div>
+            </div>
+
+            <!-- 单位 4 -->
+            <div class="rounded-lg border border-[#C8161D]/10 bg-[#FFFCFA] px-3 py-2 space-y-1.5">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-semibold text-[#2B1212]">勘察设计单位</span>
+                <div class="flex items-center gap-2">
+                  <span class="text-[#6B5353] tabular-nums">4 / 4人</span>
+                  <span class="px-1.5 py-0.5 rounded bg-[#DCFCE7] text-[#15803D] font-semibold">100%</span>
+                </div>
+              </div>
+              <div class="h-2 rounded-full bg-[#F5E6E4] overflow-hidden">
+                <div class="h-full rounded-full progress-red-gold w-full"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- ============================================================
+         屏幕二：智慧党建大屏（镜像演示切换效果，点击「清廉护航」直达清廉屏）
+         ============================================================ -->
+    <main id="screen-party" class="hidden space-y-3.5">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5">
+        <!-- 左上：红心向党 匠心筑梦 -->
+        <section class="lg:col-span-6 ivory-card p-4 flex flex-col justify-between gap-4">
+          <div class="relative rounded-xl overflow-hidden bg-gradient-to-br from-[#FFF9F5] via-[#FFFFFF] to-[#FFF2E8] border border-[#F5C542]/35 min-h-[210px] p-5 flex items-center gap-5">
+            <div class="w-32 h-32 shrink-0 flex items-center justify-center rounded-full bg-gradient-to-br from-[#FDE68A] to-[#D99B26] p-1 shadow-lg">
+              <div class="w-full h-full rounded-full bg-[#9E0B10] flex items-center justify-center">
+                <svg viewBox="0 0 64 64" class="w-16 h-16 fill-[#FDE68A]"><path d="M32 8l6.8 14.5 16 2.2-11.6 11.2 2.8 16L32 44.2 18 51.9l2.8-16L9.2 24.7l16-2.2L32 8z"/></svg>
+              </div>
+            </div>
+            <div class="space-y-2">
+              <h2 class="text-2xl sm:text-3xl font-extrabold tracking-wider text-[#C8161D]">红心向党 &nbsp; 匠心筑梦</h2>
+              <p class="text-sm font-medium text-[#8C5811]">坚持党建引领 &nbsp; 打造清廉工程</p>
+              <div class="text-xs text-[#C8161D]">★ ★ ★</div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-3">
+            <div class="flex items-center gap-2.5 p-2.5 rounded-lg border border-[#C8161D]/15 bg-[#FFF9F7]">
+              <span class="w-9 h-9 rounded-full bg-[#C8161D]/10 text-[#C8161D] flex items-center justify-center shrink-0">
+                <svg viewBox="0 0 24 24" class="w-5 h-5 stroke-current fill-none" stroke-width="2"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+              </span>
+              <div>
+                <div class="text-sm font-bold text-[#2B1212]">引领方向</div>
+                <div class="text-xs text-[#6B5353]">凝心铸魂强根基</div>
+              </div>
+            </div>
+
+            <!-- 方案A 联动入口：点击直达清廉工程大屏 -->
+            <button onclick="switchScreen('clean')" class="flex items-center gap-2.5 p-2.5 rounded-lg border-2 border-[#C8161D] bg-[#FFF2F0] hover:bg-[#FFE6E2] transition-colors cursor-pointer text-left shadow-sm">
+              <span class="w-9 h-9 rounded-full bg-[#C8161D] text-[#FDE68A] flex items-center justify-center shrink-0">
+                <svg viewBox="0 0 24 24" class="w-5 h-5 stroke-current fill-none" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg>
+              </span>
+              <div>
+                <div class="text-sm font-bold text-[#C8161D]">清廉护航 ↗</div>
+                <div class="text-xs text-[#9E0B10]">点击进入清廉屏</div>
+              </div>
+            </button>
+
+            <div class="flex items-center gap-2.5 p-2.5 rounded-lg border border-[#C8161D]/15 bg-[#FFF9F7]">
+              <span class="w-9 h-9 rounded-full bg-[#C8161D]/10 text-[#C8161D] flex items-center justify-center shrink-0">
+                <svg viewBox="0 0 24 24" class="w-5 h-5 stroke-current fill-none" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/></svg>
+              </span>
+              <div>
+                <div class="text-sm font-bold text-[#2B1212]">融合发展</div>
+                <div class="text-xs text-[#6B5353]">党建业务双提升</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 右上：工作动态 -->
+        <section class="lg:col-span-6 ivory-card p-4 space-y-2.5">
+          <div class="flex items-center justify-between border-b border-[#C8161D]/12 pb-2">
+            <h3 class="text-base font-bold text-[#2B1212]">工作动态</h3>
+            <span class="text-xs text-[#C8161D]">更多 →</span>
+          </div>
+          <div class="space-y-2 text-xs">
+            <div class="p-2.5 rounded-lg border border-[#C8161D]/10 bg-[#FFFCFA] flex justify-between items-center">
+              <span class="font-semibold text-[#2B1212] truncate">“传承红色信仰深化支部联建 赋能工程实践”支部联建共建活动</span>
+              <span class="text-[#C8161D] font-semibold shrink-0 ml-2">03-19</span>
+            </div>
+            <div class="p-2.5 rounded-lg border border-[#C8161D]/10 bg-[#FFFCFA] flex justify-between items-center">
+              <span class="font-semibold text-[#2B1212] truncate">“赓续红色血脉，党业融合发展”联学联建活动</span>
+              <span class="text-[#C8161D] font-semibold shrink-0 ml-2">10-23</span>
+            </div>
+            <div class="p-2.5 rounded-lg border border-[#C8161D]/10 bg-[#FFFCFA] flex justify-between items-center">
+              <span class="font-semibold text-[#2B1212] truncate">2025年缙云县“水利排涝杯”篮球赛</span>
+              <span class="text-[#C8161D] font-semibold shrink-0 ml-2">06-10</span>
+            </div>
+            <div class="p-2.5 rounded-lg border border-[#C8161D]/10 bg-[#FFFCFA] flex justify-between items-center">
+              <span class="font-semibold text-[#2B1212] truncate">“安全生产月”系列活动</span>
+              <span class="text-[#C8161D] font-semibold shrink-0 ml-2">06-05</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 左下：党员概况 -->
+        <section class="lg:col-span-6 ivory-card p-4 space-y-3">
+          <div class="flex items-center justify-between border-b border-[#C8161D]/12 pb-2">
+            <h3 class="text-base font-bold text-[#2B1212]">党员概况</h3>
+            <span class="text-xs text-[#C8161D]">更多 →</span>
+          </div>
+          <div class="flex items-center gap-4">
+            <div class="w-28 text-center p-3 rounded-lg bg-[#FFF9F7] border border-[#C8161D]/15 shrink-0">
+              <div class="text-xs text-[#6B5353]">党员总数</div>
+              <div class="text-2xl font-extrabold text-[#C8161D] mt-1">6 <span class="text-xs font-normal">人</span></div>
+            </div>
+            <div class="flex-1 grid grid-cols-2 gap-3">
+              <div class="p-3 rounded-lg border border-[#D99B26]/40 bg-gradient-to-br from-[#FFFDF7] to-[#FFF2ED]">
+                <div class="text-sm font-bold text-[#C8161D]">赵飞洋</div>
+                <div class="text-xs text-[#6B5353] mt-1">入党时间：2016.10</div>
+                <div class="text-xs text-[#8C5811] mt-1">格言：敬业奉献，业广惟勤</div>
+              </div>
+              <div class="p-3 rounded-lg border border-[#D99B26]/40 bg-gradient-to-br from-[#FFFDF7] to-[#FFF2ED]">
+                <div class="text-sm font-bold text-[#C8161D]">周涛</div>
+                <div class="text-xs text-[#6B5353] mt-1">入党时间：2020.12.8</div>
+                <div class="text-xs text-[#8C5811] mt-1">格言：行胜自强，笃行不怠</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 右下：党建要闻 -->
+        <section class="lg:col-span-6 ivory-card p-4 space-y-2.5">
+          <div class="flex items-center justify-between border-b border-[#C8161D]/12 pb-2">
+            <h3 class="text-base font-bold text-[#2B1212]">党建要闻</h3>
+            <span class="text-xs text-[#C8161D]">更多 →</span>
+          </div>
+          <div class="space-y-2 text-xs text-[#2B1212]">
+            <div class="flex justify-between py-1 border-b border-[#C8161D]/10"><span>• 推进水利高质量发展与清廉工程建设深度融合</span><span class="text-[#C8161D]">12-07 | 人民日报</span></div>
+            <div class="flex justify-between py-1 border-b border-[#C8161D]/10"><span>• 压实工程建设廉政风险防控主体责任</span><span class="text-[#C8161D]">12-05 | 新华网</span></div>
+            <div class="flex justify-between py-1"><span>• 深化党支部标准化规范化建设赋能重大项目</span><span class="text-[#C8161D]">12-01 | 人民日报</span></div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+  </div>
+
+  <!-- 轻量演示详情弹窗 -->
+  <div id="demo-modal" class="hidden fixed inset-0 z-50 bg-black/55 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="ivory-card max-w-lg w-full p-5 space-y-3 border-2 border-[#F5C542]">
+      <div class="flex items-center justify-between border-b border-[#C8161D]/15 pb-2">
+        <h4 id="modal-title" class="text-base font-bold text-[#C8161D]"></h4>
+        <button onclick="closeModal()" class="w-7 h-7 rounded-full hover:bg-[#FFF0F0] text-[#6B5353] flex items-center justify-center cursor-pointer text-sm font-bold">✕</button>
+      </div>
+      <p id="modal-body" class="text-sm text-[#2B1212] whitespace-pre-line leading-relaxed"></p>
+      <div class="flex justify-end pt-2">
+        <button onclick="closeModal()" class="px-4 py-1.5 rounded-lg text-xs font-semibold bg-[#C8161D] text-white hover:bg-[#9E0B10] cursor-pointer">
+          关闭
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function switchScreen(tab) {
+      const isClean = tab === "clean";
+      document.getElementById("screen-clean").classList.toggle("hidden", !isClean);
+      document.getElementById("screen-party").classList.toggle("hidden", isClean);
+      document.getElementById("screen-title").textContent = isClean ? "清廉工程大屏" : "智慧党建大屏";
+
+      document.getElementById("tab-clean").className =
+        "px-3.5 py-1 rounded-full text-xs font-semibold transition-all cursor-pointer " +
+        (isClean ? "tab-active" : "tab-idle");
+      document.getElementById("tab-party").className =
+        "px-3.5 py-1 rounded-full text-xs font-semibold transition-all cursor-pointer " +
+        (!isClean ? "tab-active" : "tab-idle");
+    }
+
+    function openModal(title, body) {
+      document.getElementById("modal-title").textContent = title;
+      document.getElementById("modal-body").textContent = body;
+      document.getElementById("demo-modal").classList.remove("hidden");
+    }
+
+    function closeModal() {
+      document.getElementById("demo-modal").classList.add("hidden");
+    }
+
+    function updateClock() {
+      const now = new Date();
+      const days = ["星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"];
+      const pad = n => String(n).padStart(2, "0");
+      const text = `${now.getFullYear()}年${pad(now.getMonth() + 1)}月${pad(now.getDate())}日 ${days[now.getDay()]} ${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+      document.getElementById("live-clock").textContent = text;
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+  </script>
+</body>
+</html>

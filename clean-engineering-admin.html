@@ -1,0 +1,2090 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>建设期水库管理平台 · 党建清廉工程（大屏与后台对齐版）</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    :root {
+      --red-deep: #8E0B12;
+      --red-main: #C8161D;
+      --red-bright: #E5252C;
+      --red-soft: #FFF4F2;
+      --gold-deep: #9A6700;
+      --gold-main: #D99B26;
+      --gold-light: #FDE68A;
+      --gold-cream: #FFFBEB;
+      --ink-dark: #2B1212;
+      --ink-muted: #6B5353;
+      --card-border: rgba(200, 22, 29, 0.16);
+    }
+
+    body {
+      font-family: "Microsoft YaHei", "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+      margin: 0;
+    }
+
+    /* 后台样式 */
+    .admin-topbar {
+      background: linear-gradient(90deg, #B8141A 0%, #C81D25 55%, #B8141A 100%);
+    }
+    .admin-table th,
+    .admin-table td {
+      border: 1px solid #EBEEF5;
+    }
+    #mode-admin input,
+    #mode-admin select,
+    #mode-admin textarea,
+    #form-modal input,
+    #form-modal select,
+    #form-modal textarea {
+      background-color: #FFFFFF;
+      color: #303133;
+      color-scheme: light;
+    }
+    #form-modal input::placeholder,
+    #form-modal textarea::placeholder,
+    #mode-admin input::placeholder {
+      color: #A8ABB2;
+    }
+
+    /* 第一版红金大屏样式（原封不动保留） */
+    .screen-bg {
+      background:
+        radial-gradient(circle at 12% 10%, rgba(253, 230, 138, 0.16) 0%, transparent 42%),
+        radial-gradient(circle at 88% 92%, rgba(253, 230, 138, 0.14) 0%, transparent 40%),
+        linear-gradient(145deg, #9C0D14 0%, #C8161D 48%, #8F0A11 100%);
+      color: var(--ink-dark);
+      min-height: 100vh;
+    }
+    .ivory-card {
+      background: linear-gradient(180deg, #FFFFFF 0%, #FFFDFB 100%);
+      border: 1px solid var(--card-border);
+      box-shadow:
+        0 10px 28px rgba(96, 6, 10, 0.20),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      border-radius: 12px;
+    }
+    .gold-text-grad {
+      background: linear-gradient(180deg, #FFF7CC 0%, #F7C948 55%, #D99B26 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .title-line-left {
+      height: 2px;
+      background: linear-gradient(90deg, transparent 0%, #F5C542 100%);
+    }
+    .title-line-right {
+      height: 2px;
+      background: linear-gradient(90deg, #F5C542 0%, transparent 100%);
+    }
+    .progress-red-gold {
+      background: linear-gradient(90deg, #C8161D 0%, #E54D2E 60%, #D99B26 100%);
+    }
+    .tab-active {
+      background: linear-gradient(180deg, #FFE58F 0%, #F5B82E 100%);
+      color: #7A0B10;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
+    }
+    .tab-idle {
+      color: rgba(255, 245, 220, 0.88);
+    }
+    .tab-idle:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+    }
+    .news-item {
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .news-item:hover {
+      transform: translateY(-1px);
+      border-color: rgba(200, 22, 29, 0.35);
+      box-shadow: 0 4px 12px rgba(200, 22, 29, 0.08);
+    }
+  </style>
+</head>
+<body class="bg-[#F2F4F7] text-[#303133] antialiased">
+
+  <!-- ============================================================
+       模式 A：后台管理界面（建设期水库管理平台）
+       ============================================================ -->
+  <div id="mode-admin" class="min-h-screen flex flex-col">
+
+    <!-- 顶部红底导航栏 -->
+    <header class="admin-topbar h-[52px] px-4 flex items-center justify-between text-white shrink-0 shadow-sm">
+      <div class="flex items-center gap-6 min-w-0 overflow-x-auto">
+        <div class="text-base sm:text-lg font-bold tracking-wide whitespace-nowrap shrink-0">
+          建设期水库管理平台
+        </div>
+
+        <nav class="flex items-center gap-1 text-xs font-medium whitespace-nowrap overflow-x-auto">
+          <span class="px-3 py-1.5 rounded text-white/90 hover:bg-white/10 cursor-pointer flex items-center gap-1.5">
+            <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 stroke-current fill-none" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+            数字工地
+          </span>
+          <span class="px-3 py-1.5 rounded text-white/90 hover:bg-white/10 cursor-pointer flex items-center gap-1.5">
+            <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 stroke-current fill-none" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            安全监测
+          </span>
+          <span class="px-3 py-1.5 rounded text-white/90 hover:bg-white/10 cursor-pointer flex items-center gap-1.5">
+            <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 stroke-current fill-none" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+            智能碾压
+          </span>
+          <button type="button" id="topnav-office" onclick="switchAppModule('office')" class="px-3 py-1.5 rounded text-white/90 hover:bg-white/10 cursor-pointer flex items-center gap-1.5">
+            <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 stroke-current fill-none" stroke-width="2"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
+            云端协同办公
+          </button>
+          <button type="button" id="topnav-party" onclick="switchAppModule('party')" class="px-3.5 py-1.5 rounded bg-white text-[#C81D25] font-bold shadow-sm flex items-center gap-1.5 cursor-pointer">
+            <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 stroke-current fill-none" stroke-width="2"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+            党建
+          </button>
+          <span class="px-3 py-1.5 rounded text-white/90 hover:bg-white/10 cursor-pointer flex items-center gap-1.5">
+            <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 stroke-current fill-none" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+            数据交付
+          </span>
+          <span class="px-3 py-1.5 rounded text-white/90 hover:bg-white/10 cursor-pointer flex items-center gap-1.5">
+            <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 stroke-current fill-none" stroke-width="2"><path d="m12 3-8 4.5v9L12 21l8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12 4 7.5"/></svg>
+            三维应用
+          </span>
+          <span class="px-3 py-1.5 rounded text-white/90 hover:bg-white/10 cursor-pointer flex items-center gap-1.5">
+            <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 stroke-current fill-none" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4"/></svg>
+            系统管理
+          </span>
+        </nav>
+      </div>
+
+      <div class="flex items-center gap-3 shrink-0">
+        <button onclick="switchMode('bigscreen')" class="px-3.5 py-1 rounded bg-[#A21218] hover:bg-[#8E0E13] border border-white/25 text-xs font-medium text-white transition-colors cursor-pointer">
+          返回大屏
+        </button>
+        <div class="flex items-center gap-2 text-xs">
+          <span class="w-7 h-7 rounded-full bg-[#8D1318] border border-white/30 flex items-center justify-center font-semibold">王</span>
+          <span class="hidden sm:inline font-medium">王一锋</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- 主体区：党建模块 -->
+    <div id="party-body" class="flex-1 flex flex-col md:flex-row min-h-0">
+      <aside class="w-full md:w-[196px] bg-white border-b md:border-b-0 md:border-r border-[#E5E7EB] shrink-0 select-none">
+        <div class="px-4 py-3 flex items-center justify-between text-xs font-semibold text-[#303133] border-b border-[#F2F4F7]">
+          <span class="flex items-center gap-2">
+            <svg viewBox="0 0 24 24" class="w-4 h-4 stroke-[#606266] fill-none" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+            党建清廉管理
+          </span>
+          <span class="text-[#909399]">^</span>
+        </div>
+
+        <nav class="py-1 text-xs flex md:flex-col overflow-x-auto">
+          <button onclick="selectMenu('news')" id="nav-news" class="nav-item whitespace-nowrap text-left px-6 py-3 transition-colors cursor-pointer text-[#606266] hover:bg-[#F5F7FA]">
+            工作动态管理
+          </button>
+          <button onclick="selectMenu('members')" id="nav-members" class="nav-item whitespace-nowrap text-left px-6 py-3 transition-colors cursor-pointer text-[#606266] hover:bg-[#F5F7FA]">
+            党员概况管理
+          </button>
+
+          <div class="hidden md:block mx-4 my-1.5 border-t border-dashed border-[#E5E7EB]"></div>
+          <div class="hidden md:flex items-center justify-between px-4 py-1 text-xs text-[#909399]">
+            <span>清廉工程管控</span>
+            <span class="px-1.5 py-0.5 rounded bg-[#FFF1F0] text-[#C81D25] text-xs font-medium">新增</span>
+          </div>
+
+          <button onclick="selectMenu('risk')" id="nav-risk" class="nav-item whitespace-nowrap text-left px-6 py-3 transition-colors cursor-pointer bg-[#E6F4FF] text-[#1677FF] font-medium md:border-r-[3px] md:border-[#1677FF]">
+            廉政风险台账管理
+          </button>
+          <button onclick="selectMenu('check')" id="nav-check" class="nav-item whitespace-nowrap text-left px-6 py-3 transition-colors cursor-pointer text-[#606266] hover:bg-[#F5F7FA]">
+            廉政监督检查记录
+          </button>
+          <button onclick="selectMenu('edu')" id="nav-edu" class="nav-item whitespace-nowrap text-left px-6 py-3 transition-colors cursor-pointer text-[#606266] hover:bg-[#F5F7FA]">
+            廉洁责任与教育
+          </button>
+        </nav>
+      </aside>
+
+      <main class="flex-1 p-3.5 space-y-3 min-w-0">
+        <!-- 顶部筛选与操作卡片 -->
+        <div class="bg-white rounded-md border border-[#EBEEF5] px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+          <div id="filter-bar" class="flex flex-wrap items-center gap-2.5 text-xs"></div>
+          <div class="flex items-center gap-2">
+            <button id="extra-action-btn" onclick="openSupervisionConfig()" class="hidden px-3.5 h-8 rounded border border-[#D9D9D9] bg-white hover:bg-[#FAFAFA] text-xs text-[#303133] cursor-pointer">
+              阳光监督配置
+            </button>
+            <button onclick="switchMode('bigscreen')" class="px-4 h-8 rounded bg-[#1677FF] hover:bg-[#0958D9] text-white text-xs font-medium transition-colors cursor-pointer">
+              返回
+            </button>
+          </div>
+        </div>
+
+        <!-- 数据表格卡片 -->
+        <div class="bg-white rounded-md border border-[#EBEEF5] p-3.5 space-y-3">
+          <div class="overflow-x-auto">
+            <table class="admin-table w-full border-collapse text-xs text-center">
+              <thead id="table-head" class="bg-[#FAFAFA] text-[#606266]"></thead>
+              <tbody id="table-body" class="text-[#303133]"></tbody>
+            </table>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2 text-xs text-[#606266]">
+            <span id="sync-hint" class="text-[#909399]"></span>
+            <div id="pagination-bar" class="flex items-center gap-1.5 ml-auto"></div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- 主体区：云协同办公 · 技术管理（图纸管理 / 图纸计划） -->
+    <div id="tech-body" class="hidden flex-1 flex flex-col md:flex-row min-h-0">
+      <aside class="w-full md:w-[196px] bg-white border-b md:border-b-0 md:border-r border-[#E5E7EB] shrink-0 select-none">
+        <div class="px-4 py-3 flex items-center justify-between text-xs font-semibold text-[#303133] border-b border-[#F2F4F7]">
+          <span class="flex items-center gap-2">
+            <svg viewBox="0 0 24 24" class="w-4 h-4 stroke-[#606266] fill-none" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>
+            技术管理
+          </span>
+          <span class="text-[#909399]">^</span>
+        </div>
+        <nav class="py-1 text-xs flex md:flex-col overflow-x-auto">
+          <button type="button" onclick="selectTechMenu('drawings')" id="nav-drawings" class="tech-nav-item whitespace-nowrap text-left px-6 py-3 transition-colors cursor-pointer text-[#606266] hover:bg-[#F5F7FA]">图纸管理</button>
+          <button type="button" onclick="selectTechMenu('plans')" id="nav-plans" class="tech-nav-item whitespace-nowrap text-left px-6 py-3 transition-colors cursor-pointer bg-[#E6F4FF] text-[#1677FF] font-medium md:border-r-[3px] md:border-[#1677FF]">图纸计划</button>
+          <button type="button" class="whitespace-nowrap text-left px-6 py-3 text-[#C0C4CC] cursor-default">设计变更</button>
+          <button type="button" class="whitespace-nowrap text-left px-6 py-3 text-[#C0C4CC] cursor-default">设代管理</button>
+          <button type="button" class="whitespace-nowrap text-left px-6 py-3 text-[#C0C4CC] cursor-default">技术规范</button>
+        </nav>
+      </aside>
+
+      <main class="flex-1 p-3.5 min-w-0 overflow-auto">
+        <!-- 列表：左树 + 右表 -->
+        <div id="tech-list-view" class="bg-white rounded-md border border-[#EBEEF5] min-h-[560px] flex flex-col md:flex-row overflow-hidden">
+          <div class="w-full md:w-[220px] border-b md:border-b-0 md:border-r border-[#EBEEF5] bg-[#FAFBFC] shrink-0">
+            <div class="px-3 py-2.5 border-b border-[#EBEEF5] flex items-center justify-between text-xs font-semibold text-[#303133]">
+              <div class="min-w-0">
+                <div id="tech-tree-title">图纸目录</div>
+                <div class="text-[10px] font-normal text-[#909399] mt-0.5">与图纸管理共用一套分类</div>
+              </div>
+              <button type="button" class="w-6 h-6 rounded border border-[#DCDFE6] bg-white text-[#1677FF] hover:bg-[#E6F4FF] cursor-pointer shrink-0" title="新增分类">+</button>
+            </div>
+            <div id="tech-tree" class="p-2 text-xs space-y-0.5"></div>
+          </div>
+          <div class="flex-1 min-w-0 p-3.5 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div id="tech-filter-bar" class="flex flex-wrap items-center gap-2 text-xs"></div>
+              <div id="tech-action-bar" class="flex items-center gap-2"></div>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="admin-table w-full border-collapse text-xs">
+                <thead id="tech-table-head" class="bg-[#FAFAFA] text-[#606266] text-center"></thead>
+                <tbody id="tech-table-body" class="text-[#303133] text-center"></tbody>
+              </table>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs text-[#606266]">
+              <span id="tech-sync-hint" class="text-[#909399]"></span>
+              <div id="tech-pagination-bar" class="flex items-center gap-1.5 ml-auto"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 计划详情 -->
+        <div id="tech-detail-view" class="hidden space-y-3">
+          <div class="bg-white rounded-md border border-[#EBEEF5] px-4 py-3 flex flex-wrap items-center gap-2">
+            <button type="button" onclick="closePlanDetail()" class="px-3 h-8 rounded border border-[#DCDFE6] bg-white hover:bg-[#F5F7FA] text-xs text-[#606266] cursor-pointer">返回</button>
+            <h3 id="plan-detail-title" class="text-sm font-semibold text-[#303133]"></h3>
+            <div id="plan-detail-status" class="flex items-center gap-1.5"></div>
+            <div class="ml-auto flex items-center gap-2">
+              <button type="button" onclick="openPlanFormModal(currentPlanId)" class="px-3.5 h-8 rounded border border-[#DCDFE6] bg-white hover:bg-[#F5F7FA] text-xs cursor-pointer">编辑计划</button>
+              <button type="button" onclick="openUploadDrawingModal()" class="px-3.5 h-8 rounded bg-[#1677FF] hover:bg-[#0958D9] text-white text-xs font-medium cursor-pointer">上传图纸</button>
+              <button type="button" onclick="openLinkExistingDrawingModal()" class="px-3.5 h-8 rounded border border-[#DCDFE6] bg-white hover:bg-[#F5F7FA] text-xs cursor-pointer">关联已有图纸</button>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-md border border-[#EBEEF5]">
+            <div class="px-4 py-2.5 border-b border-[#EBEEF5] text-xs font-semibold text-[#303133] bg-[#FAFAFA]">计划信息</div>
+            <div id="plan-detail-meta" class="p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs"></div>
+          </div>
+
+          <div class="bg-white rounded-md border border-[#EBEEF5]">
+            <div class="px-4 py-2.5 border-b border-[#EBEEF5] text-xs font-semibold text-[#303133] bg-[#FAFAFA]">进度对照</div>
+            <div id="plan-detail-kpi" class="p-4 grid grid-cols-2 lg:grid-cols-4 gap-3 text-xs"></div>
+          </div>
+
+          <div class="bg-white rounded-md border border-[#EBEEF5]">
+            <div class="px-4 py-2.5 border-b border-[#EBEEF5] flex items-center justify-between bg-[#FAFAFA]">
+              <span class="text-xs font-semibold text-[#303133]">图纸成果</span>
+              <span class="text-xs text-[#909399]">上传后同步至图纸管理；可查看 / 下载</span>
+            </div>
+            <div class="overflow-x-auto p-3">
+              <table class="admin-table w-full border-collapse text-xs">
+                <thead class="bg-[#FAFAFA] text-[#606266] text-center">
+                  <tr>
+                    <th class="py-2.5 px-3 w-14">序号</th>
+                    <th class="py-2.5 px-3 text-left">图纸名称</th>
+                    <th class="py-2.5 px-3 w-24">来源</th>
+                    <th class="py-2.5 px-3 w-24">上传人</th>
+                    <th class="py-2.5 px-3 w-28">上传时间</th>
+                    <th class="py-2.5 px-3 w-40">操作</th>
+                  </tr>
+                </thead>
+                <tbody id="plan-detail-drawings" class="text-center"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       模式 B：第一版高保真红金大屏（视觉与内容原封不动，数据与后台对齐）
+       ============================================================ -->
+  <div id="mode-bigscreen" class="hidden screen-bg m-0 p-2.5 sm:p-4 antialiased">
+    <div class="max-w-[1520px] mx-auto space-y-3">
+
+      <!-- 顶部大屏标题栏（红金风格 + 双屏Tab） -->
+      <header class="px-2 sm:px-4 py-2 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-9 h-9 rounded-full bg-gradient-to-br from-[#FDE68A] to-[#D99B26] p-0.5 shadow-md shrink-0 flex items-center justify-center">
+            <div class="w-full h-full rounded-full bg-[#9E0B10] flex items-center justify-center">
+              <svg viewBox="0 0 24 24" class="w-5 h-5 fill-[#FDE68A]" aria-hidden="true">
+                <path d="M12 2l2.6 5.5 6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6L3.4 8.3l6-.8L12 2z"/>
+              </svg>
+            </div>
+          </div>
+          <div id="live-clock" class="text-sm font-medium tracking-wide text-[#FDE68A] tabular-nums">
+            2026年12月07日 星期一 14:10:00
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-2.5 sm:gap-4">
+          <div class="flex items-center gap-3 w-full sm:w-auto justify-center">
+            <div class="hidden sm:block w-16 lg:w-28 title-line-left"></div>
+            <span class="text-[#F5C542] text-sm">★</span>
+            <h1 id="screen-title" class="text-xl sm:text-2xl font-bold tracking-[0.18em] gold-text-grad whitespace-nowrap">
+              清廉工程大屏
+            </h1>
+            <span class="text-[#F5C542] text-sm">★</span>
+            <div class="hidden sm:block w-16 lg:w-28 title-line-right"></div>
+          </div>
+
+          <div class="inline-flex items-center rounded-full p-0.5 bg-[#7A090F]/80 border border-[#F5C542]/45 backdrop-blur-sm">
+            <button id="tab-party" onclick="switchScreen('party')" class="px-3.5 py-1 rounded-full text-xs font-semibold transition-all cursor-pointer tab-idle">
+              智慧党建
+            </button>
+            <button id="tab-clean" onclick="switchScreen('clean')" class="px-3.5 py-1 rounded-full text-xs font-semibold transition-all cursor-pointer tab-active">
+              清廉工程
+            </button>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-end gap-2">
+          <button onclick="switchMode('admin')" class="px-3 py-1.5 rounded-full text-xs font-medium text-[#FFF8E7] bg-white/10 hover:bg-white/20 border border-[#F5C542]/40 transition-colors cursor-pointer flex items-center gap-1.5">
+            <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 stroke-current fill-none" stroke-width="2"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+            <span>后台管理</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- 屏幕一：清廉工程大屏（完全保留第一版设计） -->
+      <main id="screen-clean" class="space-y-3.5">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5">
+          <!-- 左上（6列）：清廉工程宣传主视觉区 -->
+          <section class="lg:col-span-6 ivory-card p-3.5 sm:p-4 flex flex-col justify-between gap-3 relative overflow-hidden">
+            <div class="relative rounded-xl overflow-hidden border border-[#F5C542]/35 bg-gradient-to-br from-[#FFF9F5] via-[#FFFFFF] to-[#FFF2E8] min-h-[250px] flex flex-col justify-between p-4 sm:p-5">
+              <svg viewBox="0 0 720 260" class="absolute inset-0 w-full h-full object-cover pointer-events-none" preserveAspectRatio="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="ribbonRed" x1="0" y1="0" x2="1" y2="0.4">
+                    <stop offset="0%" stop-color="#9E0B10" />
+                    <stop offset="50%" stop-color="#D61F26" />
+                    <stop offset="100%" stop-color="#E84A38" />
+                  </linearGradient>
+                  <linearGradient id="goldSilk" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#FDE68A" stop-opacity="0.1" />
+                    <stop offset="50%" stop-color="#F5C542" stop-opacity="0.65" />
+                    <stop offset="100%" stop-color="#D99B26" stop-opacity="0.2" />
+                  </linearGradient>
+                  <radialGradient id="sunGlow" cx="25%" cy="45%" r="55%">
+                    <stop offset="0%" stop-color="#FDE68A" stop-opacity="0.45" />
+                    <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+                  </radialGradient>
+                </defs>
+                <rect width="720" height="260" fill="url(#sunGlow)" />
+                <path d="M0,185 L45,185 L45,140 L68,140 L68,185 L95,185 L95,115 L118,115 L118,185 L155,185 L155,152 L210,152 L235,168 L280,168 L310,148 L360,148 L390,175 L460,175 L495,138 L525,138 L525,175 L580,175 L610,122 L638,122 L638,175 L720,175 L720,260 L0,260 Z" fill="#F3D6B6" fill-opacity="0.28" />
+                <path d="M-20,210 C120,165 260,238 430,202 C560,175 650,152 740,182 L740,265 L-20,265 Z" fill="url(#ribbonRed)" />
+                <path d="M-20,224 C140,188 280,248 450,214 C575,188 660,168 740,194 L740,225 C640,192 540,214 420,234 C250,262 120,208 -20,242 Z" fill="url(#goldSilk)" />
+                <path d="M610,32 C618,26 626,28 632,34 C625,33 619,35 614,39 C613,35 612,33 610,32 Z" fill="#D61F26" fill-opacity="0.7" />
+                <path d="M645,46 C651,42 657,43 661,48 C656,47 651,48 648,51 C647,48 646,47 645,46 Z" fill="#D99B26" fill-opacity="0.75" />
+              </svg>
+
+              <div class="relative z-10 flex flex-col sm:flex-row items-center gap-5 my-auto">
+                <div class="w-36 h-36 sm:w-40 sm:h-40 shrink-0 flex items-center justify-center">
+                  <svg viewBox="0 0 180 180" class="w-full h-full drop-shadow-lg" aria-label="清廉护航金盾徽章">
+                    <defs>
+                      <linearGradient id="goldMedal" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#FFF2B2" />
+                        <stop offset="45%" stop-color="#F5C542" />
+                        <stop offset="100%" stop-color="#B7791F" />
+                      </linearGradient>
+                      <linearGradient id="redCore" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#E5252C" />
+                        <stop offset="100%" stop-color="#9E0B10" />
+                      </linearGradient>
+                    </defs>
+                    <ellipse cx="90" cy="152" rx="68" ry="13" fill="url(#goldMedal)" opacity="0.95" />
+                    <ellipse cx="90" cy="144" rx="54" ry="10" fill="#B7791F" />
+                    <ellipse cx="90" cy="141" rx="52" ry="9" fill="url(#goldMedal)" />
+                    <path d="M90 22 L142 42 V86 C142 117 118 136 90 146 C62 136 38 117 38 86 V42 L90 22 Z" fill="url(#goldMedal)" stroke="#FFF7D6" stroke-width="2" />
+                    <path d="M90 30 L134 47 V85 C134 111 113 128 90 137 C67 128 46 111 46 85 V47 L90 30 Z" fill="url(#redCore)" />
+                    <path d="M90 48 C96 60 102 72 90 88 C78 72 84 60 90 48 Z" fill="url(#goldMedal)" />
+                    <path d="M90 88 C77 82 68 72 67 60 C77 65 85 74 90 88 Z" fill="url(#goldMedal)" opacity="0.92" />
+                    <path d="M90 88 C103 82 112 72 113 60 C103 65 95 74 90 88 Z" fill="url(#goldMedal)" opacity="0.92" />
+                    <path d="M62 98 Q76 92 90 98 T118 98" fill="none" stroke="#FDE68A" stroke-width="3" stroke-linecap="round" />
+                    <path d="M68 108 Q79 103 90 108 T112 108" fill="none" stroke="#FDE68A" stroke-width="2.5" stroke-linecap="round" opacity="0.85" />
+                  </svg>
+                </div>
+
+                <div class="flex-1 text-center sm:text-left space-y-2.5">
+                  <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#C8161D]/10 border border-[#C8161D]/25 text-xs font-semibold text-[#B71C1C]">
+                    <span>清廉水利 · 阳光工程</span>
+                  </div>
+                  <h2 class="text-2xl sm:text-3xl font-extrabold tracking-wider text-[#C8161D]" style="text-shadow: 0 1px 0 rgba(255,255,255,0.9);">
+                    清风润水利 &nbsp; 廉洁筑精品
+                  </h2>
+                  <p class="text-xs sm:text-sm font-medium text-[#8C5811] tracking-wide">
+                    坚持党建引领 &nbsp;·&nbsp; 严控工程廉政风险 &nbsp;·&nbsp; 打造阳光示范工程
+                  </p>
+                  <div class="flex items-center justify-center sm:justify-start gap-2 text-[#C8161D] text-xs pt-0.5">
+                    <span>★</span><span>★</span><span>★</span>
+                    <span class="h-px w-20 bg-gradient-to-r from-[#C8161D]/50 to-transparent"></span>
+                  </div>
+
+                  <div class="grid grid-cols-3 gap-2 pt-1">
+                    <div class="flex items-center gap-2 bg-white/90 border border-[#F5C542]/45 rounded-lg px-2.5 py-1.5 shadow-sm">
+                      <span class="w-7 h-7 rounded-full bg-[#FFF0F0] border border-[#C8161D]/25 flex items-center justify-center text-[#C8161D] shrink-0">
+                        <svg viewBox="0 0 24 24" class="w-4 h-4 stroke-current fill-none" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg>
+                      </span>
+                      <div class="min-w-0 text-left">
+                        <div class="text-xs font-bold text-[#2B1212] truncate">工程优质</div>
+                        <div class="text-xs text-[#7A6060] truncate">严守质量底线</div>
+                      </div>
+                    </div>
+                    <div class="flex items-center gap-2 bg-white/90 border border-[#F5C542]/45 rounded-lg px-2.5 py-1.5 shadow-sm">
+                      <span class="w-7 h-7 rounded-full bg-[#FFF0F0] border border-[#C8161D]/25 flex items-center justify-center text-[#C8161D] shrink-0">
+                        <svg viewBox="0 0 24 24" class="w-4 h-4 stroke-current fill-none" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9 10h6M9 14h6"/></svg>
+                      </span>
+                      <div class="min-w-0 text-left">
+                        <div class="text-xs font-bold text-[#2B1212] truncate">资金安全</div>
+                        <div class="text-xs text-[#7A6060] truncate">阳光计量支付</div>
+                      </div>
+                    </div>
+                    <div class="flex items-center gap-2 bg-white/90 border border-[#F5C542]/45 rounded-lg px-2.5 py-1.5 shadow-sm">
+                      <span class="w-7 h-7 rounded-full bg-[#FFF0F0] border border-[#C8161D]/25 flex items-center justify-center text-[#C8161D] shrink-0">
+                        <svg viewBox="0 0 24 24" class="w-4 h-4 stroke-current fill-none" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m16 11 2 2 4-4"/></svg>
+                      </span>
+                      <div class="min-w-0 text-left">
+                        <div class="text-xs font-bold text-[#2B1212] truncate">干部廉洁</div>
+                        <div class="text-xs text-[#7A6060] truncate">清风正气护航</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 底部 4 个核心统计卡 -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+              <div class="rounded-lg border border-[#C8161D]/15 bg-[#FFF9F7] px-3 py-2.5 flex items-center justify-between">
+                <div>
+                  <div class="text-xs text-[#6B5353]">识别风险点</div>
+                  <div id="bs-kpi-risk" class="text-xl font-bold text-[#C8161D] tabular-nums mt-0.5">24 <span class="text-xs font-normal text-[#6B5353]">项</span></div>
+                </div>
+                <span class="w-8 h-8 rounded-full bg-[#C8161D]/10 text-[#C8161D] flex items-center justify-center">
+                  <svg viewBox="0 0 24 24" class="w-4 h-4 stroke-current fill-none" stroke-width="2"><path d="M12 9v4M12 17h.01"/><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/></svg>
+                </span>
+              </div>
+
+              <div class="rounded-lg border border-[#C8161D]/15 bg-[#FFF9F7] px-3 py-2.5 flex items-center justify-between">
+                <div>
+                  <div class="text-xs text-[#6B5353]">措施落实率</div>
+                  <div class="text-xl font-bold text-[#C8161D] tabular-nums mt-0.5">100<span class="text-xs font-normal">%</span></div>
+                </div>
+                <span class="w-8 h-8 rounded-full bg-[#D99B26]/15 text-[#B45309] flex items-center justify-center">
+                  <svg viewBox="0 0 24 24" class="w-4 h-4 stroke-current fill-none" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                </span>
+              </div>
+
+              <div class="rounded-lg border border-[#C8161D]/15 bg-[#FFF9F7] px-3 py-2.5 flex items-center justify-between">
+                <div>
+                  <div class="text-xs text-[#6B5353]">廉洁承诺率</div>
+                  <div class="text-xl font-bold text-[#C8161D] tabular-nums mt-0.5">100<span class="text-xs font-normal">%</span></div>
+                </div>
+                <span class="w-8 h-8 rounded-full bg-[#D99B26]/15 text-[#B45309] flex items-center justify-center">
+                  <svg viewBox="0 0 24 24" class="w-4 h-4 stroke-current fill-none" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="m9 15 2 2 4-4"/></svg>
+                </span>
+              </div>
+
+              <div class="rounded-lg border border-[#15803D]/25 bg-[#F2FBF5] px-3 py-2.5 flex items-center justify-between">
+                <div>
+                  <div class="text-xs text-[#166534] font-medium">督查待整改</div>
+                  <div id="bs-kpi-check" class="text-xl font-bold text-[#15803D] tabular-nums mt-0.5">0 <span class="text-xs font-normal text-[#4B6353]">项 (已查12次)</span></div>
+                </div>
+                <span class="w-8 h-8 rounded-full bg-[#15803D]/12 text-[#15803D] flex items-center justify-center">
+                  <svg viewBox="0 0 24 24" class="w-4 h-4 stroke-current fill-none" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+                </span>
+              </div>
+            </div>
+          </section>
+
+          <!-- 右上（6列）：清廉教育动态与阳光监督 -->
+          <section class="lg:col-span-6 ivory-card p-3.5 sm:p-4 flex flex-col justify-between gap-3">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between border-b border-[#C8161D]/12 pb-2">
+                <div class="flex items-center gap-2">
+                  <span class="w-5 h-5 rounded bg-[#C8161D]/10 text-[#C8161D] flex items-center justify-center">
+                    <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 stroke-current fill-none" stroke-width="2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+                  </span>
+                  <h3 class="text-base font-bold text-[#2B1212]">清廉教育动态与阳光监督</h3>
+                </div>
+                <button onclick="switchMode('admin'); selectMenu('edu');" class="text-xs font-medium text-[#C8161D] hover:underline cursor-pointer">
+                  更多 →
+                </button>
+              </div>
+
+              <!-- 3条带精美缩略图的动态卡片（由后台「廉洁责任与教育」同步渲染） -->
+              <div id="bs-edu-list" class="space-y-2"></div>
+            </div>
+
+            <!-- 阳光监督举报条 -->
+            <div class="rounded-xl border border-[#D99B26]/45 bg-gradient-to-r from-[#FFF8EB] via-[#FFFDF7] to-[#FFF2EE] p-2.5 sm:px-3.5 flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-3 min-w-0">
+                <svg viewBox="0 0 48 48" class="w-12 h-12 rounded border border-[#C8161D]/25 bg-white p-1 shrink-0" aria-label="阳光监督二维码">
+                  <rect x="4" y="4" width="14" height="14" fill="none" stroke="#9E0B10" stroke-width="2.5"/>
+                  <rect x="8" y="8" width="6" height="6" fill="#9E0B10"/>
+                  <rect x="30" y="4" width="14" height="14" fill="none" stroke="#9E0B10" stroke-width="2.5"/>
+                  <rect x="34" y="8" width="6" height="6" fill="#9E0B10"/>
+                  <rect x="4" y="30" width="14" height="14" fill="none" stroke="#9E0B10" stroke-width="2.5"/>
+                  <rect x="8" y="34" width="6" height="6" fill="#9E0B10"/>
+                  <rect x="22" y="6" width="4" height="4" fill="#9E0B10"/>
+                  <rect x="22" y="14" width="4" height="6" fill="#9E0B10"/>
+                  <rect x="6" y="22" width="6" height="4" fill="#9E0B10"/>
+                  <rect x="16" y="22" width="10" height="4" fill="#C8161D"/>
+                  <rect x="30" y="22" width="6" height="4" fill="#9E0B10"/>
+                  <rect x="40" y="22" width="4" height="8" fill="#9E0B10"/>
+                  <rect x="22" y="28" width="6" height="6" fill="#D99B26"/>
+                  <rect x="32" y="32" width="4" height="12" fill="#9E0B10"/>
+                  <rect x="38" y="36" width="6" height="8" fill="#9E0B10"/>
+                  <rect x="22" y="38" width="6" height="6" fill="#9E0B10"/>
+                </svg>
+                <div class="min-w-0 space-y-0.5">
+                  <div class="flex items-center gap-2">
+                    <span class="text-sm font-bold text-[#9E0B10]">码上监督 · 阳光举报平台</span>
+                    <span class="px-1.5 py-0.5 rounded text-xs font-medium bg-[#C8161D]/10 text-[#C8161D]">全员可扫</span>
+                  </div>
+                  <div id="bs-supervision-info" class="text-xs text-[#6B5353] truncate">
+                    监督专线：0578-8886123 &nbsp;|&nbsp; 纪委邮箱：qianzheng@water-proj.gov.cn
+                  </div>
+                </div>
+              </div>
+              <button onclick="openBsModal('码上监督 · 阳光举报通道', '支持手机微信扫码直达项目清廉监督微平台，可匿名反馈工程招投标、变更签证、材料验收及作风纪律等问题，由纪检小组直办保密受理。')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#C8161D] text-white hover:bg-[#A61117] transition-colors cursor-pointer shrink-0">
+                监督说明
+              </button>
+            </div>
+          </section>
+        </div>
+
+        <!-- 下半区：左 3 列（风险结构与督查统计） + 中 5 列（关键环节风险管控概念图） + 右 4 列（参建责任落实） -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5">
+          <!-- 下左（3列）：风险结构与督查统计 -->
+          <section class="lg:col-span-3 ivory-card p-3.5 sm:p-4 flex flex-col justify-between gap-3">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between border-b border-[#C8161D]/12 pb-2">
+                <div class="flex items-center gap-2">
+                  <span class="w-5 h-5 rounded bg-[#C8161D]/10 text-[#C8161D] flex items-center justify-center">
+                    <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 stroke-current fill-none" stroke-width="2"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg>
+                  </span>
+                  <h3 class="text-base font-bold text-[#2B1212]">风险结构与督查统计</h3>
+                </div>
+                <button onclick="switchMode('admin'); selectMenu('check');" class="text-xs font-medium text-[#C8161D] hover:underline cursor-pointer">
+                  记录 →
+                </button>
+              </div>
+
+              <!-- 环形图 + 图例（由后台廉政风险台账联动计算） -->
+              <div class="flex items-center gap-4 py-1">
+                <div class="relative w-24 h-24 shrink-0">
+                  <svg id="bs-donut-svg" viewBox="0 0 100 100" class="w-full h-full -rotate-90" aria-label="风险等级分布环形图"></svg>
+                  <div class="absolute inset-0 flex flex-col items-center justify-center">
+                    <span id="bs-donut-total" class="text-lg font-extrabold text-[#2B1212] tabular-nums leading-none">24</span>
+                    <span class="text-xs text-[#6B5353] mt-0.5">风险点</span>
+                  </div>
+                </div>
+
+                <div id="bs-donut-legend" class="flex-1 space-y-2 text-xs"></div>
+              </div>
+            </div>
+
+            <div class="rounded-lg border border-[#D99B26]/35 bg-[#FFF9F4] p-2.5 grid grid-cols-3 gap-1 text-center">
+              <div>
+                <div class="text-xs text-[#6B5353]">专项督查</div>
+                <div id="bs-stat-checks" class="text-base font-extrabold text-[#C8161D] tabular-nums mt-0.5">12 <span class="text-xs font-normal">次</span></div>
+              </div>
+              <div class="border-x border-[#C8161D]/15">
+                <div class="text-xs text-[#6B5353]">待整改</div>
+                <div id="bs-stat-pending" class="text-base font-extrabold text-[#15803D] tabular-nums mt-0.5">0 <span class="text-xs font-normal">项</span></div>
+              </div>
+              <div>
+                <div class="text-xs text-[#6B5353]">整改闭环</div>
+                <div id="bs-stat-rate" class="text-base font-extrabold text-[#B45309] tabular-nums mt-0.5">100%</div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 下中（5列）：建设过程关键环节廉政风险管控（红金矢量概念图） -->
+          <section class="lg:col-span-5 ivory-card p-3.5 sm:p-4 flex flex-col justify-between gap-2.5">
+            <div class="flex items-center justify-between border-b border-[#C8161D]/12 pb-2">
+              <div class="flex items-center gap-2">
+                <span class="w-5 h-5 rounded bg-[#C8161D]/10 text-[#C8161D] flex items-center justify-center">
+                  <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 stroke-current fill-none" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+                </span>
+                <h3 class="text-base font-bold text-[#2B1212]">建设过程关键环节廉政风险管控</h3>
+              </div>
+              <span class="px-2 py-0.5 rounded-full text-xs font-medium bg-[#FFF4E5] text-[#B45309] border border-[#D99B26]/35">全周期管控体系</span>
+            </div>
+
+            <div class="rounded-xl border border-[#C8161D]/12 bg-gradient-to-b from-[#FFFBF7] to-[#FFF6F2] p-2 overflow-x-auto my-auto">
+              <svg id="bs-concept-svg" viewBox="0 0 560 206" class="w-full min-w-[460px] h-auto block" role="img" aria-label="建设过程关键环节廉政风险管控概念图"></svg>
+            </div>
+          </section>
+
+          <!-- 下右（4列）：参建各方廉洁责任落实 -->
+          <section class="lg:col-span-4 ivory-card p-3.5 sm:p-4 flex flex-col justify-between gap-3">
+            <div class="flex items-center justify-between border-b border-[#C8161D]/12 pb-2">
+              <div class="flex items-center gap-2">
+                <span class="w-5 h-5 rounded bg-[#C8161D]/10 text-[#C8161D] flex items-center justify-center">
+                  <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 stroke-current fill-none" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                </span>
+                <h3 class="text-base font-bold text-[#2B1212]">参建各方廉洁责任落实</h3>
+              </div>
+              <button onclick="switchMode('admin'); selectMenu('edu');" class="text-xs font-medium text-[#C8161D] hover:underline cursor-pointer">
+                更多 →
+              </button>
+            </div>
+
+            <div id="bs-units-list" class="space-y-3 flex-1 flex flex-col justify-center"></div>
+          </section>
+        </div>
+      </main>
+
+      <!-- 屏幕二：智慧党建大屏（镜像切换保留） -->
+      <main id="screen-party" class="hidden space-y-3.5">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5">
+          <section class="lg:col-span-6 ivory-card p-4 flex flex-col justify-between gap-4">
+            <div class="relative rounded-xl overflow-hidden bg-gradient-to-br from-[#FFF9F5] via-[#FFFFFF] to-[#FFF2E8] border border-[#F5C542]/35 min-h-[210px] p-5 flex items-center gap-5">
+              <div class="w-32 h-32 shrink-0 flex items-center justify-center rounded-full bg-gradient-to-br from-[#FDE68A] to-[#D99B26] p-1 shadow-lg">
+                <div class="w-full h-full rounded-full bg-[#9E0B10] flex items-center justify-center">
+                  <svg viewBox="0 0 64 64" class="w-16 h-16 fill-[#FDE68A]"><path d="M32 8l6.8 14.5 16 2.2-11.6 11.2 2.8 16L32 44.2 18 51.9l2.8-16L9.2 24.7l16-2.2L32 8z"/></svg>
+                </div>
+              </div>
+              <div class="space-y-2">
+                <h2 class="text-2xl sm:text-3xl font-extrabold tracking-wider text-[#C8161D]">红心向党 &nbsp; 匠心筑梦</h2>
+                <p class="text-sm font-medium text-[#8C5811]">坚持党建引领 &nbsp; 打造清廉工程</p>
+                <div class="text-xs text-[#C8161D]">★ ★ ★</div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-3">
+              <div class="flex items-center gap-2.5 p-2.5 rounded-lg border border-[#C8161D]/15 bg-[#FFF9F7]">
+                <span class="w-9 h-9 rounded-full bg-[#C8161D]/10 text-[#C8161D] flex items-center justify-center shrink-0">
+                  <svg viewBox="0 0 24 24" class="w-5 h-5 stroke-current fill-none" stroke-width="2"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+                </span>
+                <div>
+                  <div class="text-sm font-bold text-[#2B1212]">引领方向</div>
+                  <div class="text-xs text-[#6B5353]">凝心铸魂强根基</div>
+                </div>
+              </div>
+
+              <button onclick="switchScreen('clean')" class="flex items-center gap-2.5 p-2.5 rounded-lg border-2 border-[#C8161D] bg-[#FFF2F0] hover:bg-[#FFE6E2] transition-colors cursor-pointer text-left shadow-sm">
+                <span class="w-9 h-9 rounded-full bg-[#C8161D] text-[#FDE68A] flex items-center justify-center shrink-0">
+                  <svg viewBox="0 0 24 24" class="w-5 h-5 stroke-current fill-none" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg>
+                </span>
+                <div>
+                  <div class="text-sm font-bold text-[#C8161D]">清廉护航 ↗</div>
+                  <div class="text-xs text-[#9E0B10]">点击进入清廉屏</div>
+                </div>
+              </button>
+
+              <div class="flex items-center gap-2.5 p-2.5 rounded-lg border border-[#C8161D]/15 bg-[#FFF9F7]">
+                <span class="w-9 h-9 rounded-full bg-[#C8161D]/10 text-[#C8161D] flex items-center justify-center shrink-0">
+                  <svg viewBox="0 0 24 24" class="w-5 h-5 stroke-current fill-none" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/></svg>
+                </span>
+                <div>
+                  <div class="text-sm font-bold text-[#2B1212]">融合发展</div>
+                  <div class="text-xs text-[#6B5353]">党建业务双提升</div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="lg:col-span-6 ivory-card p-4 space-y-2.5">
+            <div class="flex items-center justify-between border-b border-[#C8161D]/12 pb-2">
+              <h3 class="text-base font-bold text-[#2B1212]">工作动态</h3>
+              <button onclick="switchMode('admin'); selectMenu('news');" class="text-xs text-[#C8161D] hover:underline cursor-pointer">更多 →</button>
+            </div>
+            <div id="bs-party-news" class="space-y-2 text-xs"></div>
+          </section>
+
+          <section class="lg:col-span-6 ivory-card p-4 space-y-3">
+            <div class="flex items-center justify-between border-b border-[#C8161D]/12 pb-2">
+              <h3 class="text-base font-bold text-[#2B1212]">党员概况</h3>
+              <button onclick="switchMode('admin'); selectMenu('members');" class="text-xs text-[#C8161D] hover:underline cursor-pointer">更多 →</button>
+            </div>
+            <div class="flex items-center gap-4">
+              <div class="w-28 text-center p-3 rounded-lg bg-[#FFF9F7] border border-[#C8161D]/15 shrink-0">
+                <div class="text-xs text-[#6B5353]">党员总数</div>
+                <div id="bs-member-count" class="text-2xl font-extrabold text-[#C8161D] mt-1">6 <span class="text-xs font-normal">人</span></div>
+              </div>
+              <div id="bs-member-cards" class="flex-1 grid grid-cols-2 gap-3"></div>
+            </div>
+          </section>
+
+          <section class="lg:col-span-6 ivory-card p-4 space-y-2.5">
+            <div class="flex items-center justify-between border-b border-[#C8161D]/12 pb-2">
+              <h3 class="text-base font-bold text-[#2B1212]">党建要闻</h3>
+              <span class="text-xs text-[#C8161D]">更多 →</span>
+            </div>
+            <div class="space-y-2 text-xs text-[#2B1212]">
+              <div class="flex justify-between py-1 border-b border-[#C8161D]/10"><span>• 推进水利高质量发展与清廉工程建设深度融合</span><span class="text-[#C8161D]">12-07 | 人民日报</span></div>
+              <div class="flex justify-between py-1 border-b border-[#C8161D]/10"><span>• 压实工程建设廉政风险防控主体责任</span><span class="text-[#C8161D]">12-05 | 新华网</span></div>
+              <div class="flex justify-between py-1"><span>• 深化党支部标准化规范化建设赋能重大项目</span><span class="text-[#C8161D]">12-01 | 人民日报</span></div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       后台表单弹窗（白底输入项）
+       ============================================================ -->
+  <div id="form-modal" class="hidden fixed inset-0 z-50 bg-black/45 flex items-center justify-center p-4">
+    <div class="bg-white rounded-lg shadow-xl max-w-lg w-full border border-[#EBEEF5] overflow-hidden">
+      <div class="px-5 py-3.5 border-b border-[#EBEEF5] flex items-center justify-between bg-white">
+        <h4 id="modal-title" class="text-sm font-bold text-[#303133]">新增记录</h4>
+        <button onclick="closeFormModal()" class="text-[#909399] hover:text-[#303133] cursor-pointer text-base">✕</button>
+      </div>
+      <form id="modal-form" onsubmit="handleFormSubmit(event)" class="p-5 space-y-3.5 text-xs bg-white text-[#303133]">
+        <div id="modal-fields" class="space-y-3"></div>
+        <div class="pt-3 border-t border-[#EBEEF5] flex justify-end gap-2">
+          <button type="button" onclick="closeFormModal()" class="px-4 h-8 rounded border border-[#DCDFE6] bg-white text-[#606266] hover:bg-[#F5F7FA] cursor-pointer">取消</button>
+          <button type="submit" class="px-4 h-8 rounded bg-[#1677FF] hover:bg-[#0958D9] text-white font-medium cursor-pointer">保存确定</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 图纸管理：关联计划弹窗 -->
+  <div id="link-plan-modal" class="hidden fixed inset-0 z-50 bg-black/45 flex items-center justify-center p-4">
+    <div class="bg-white rounded-lg shadow-xl max-w-md w-full border border-[#EBEEF5] overflow-hidden">
+      <div class="px-5 py-3.5 border-b border-[#EBEEF5] flex items-center justify-between">
+        <h4 class="text-sm font-bold text-[#303133]">关联计划</h4>
+        <button type="button" onclick="closeLinkPlanModal()" class="text-[#909399] hover:text-[#303133] cursor-pointer">✕</button>
+      </div>
+      <div class="p-5 space-y-3 text-xs">
+        <p id="link-plan-drawing-name" class="text-[#606266]"></p>
+        <label class="block font-medium text-[#303133]">选择同分类计划
+          <select id="link-plan-select" class="mt-1.5 w-full h-8 px-2.5 rounded border border-[#DCDFE6] bg-white"></select>
+        </label>
+        <p class="text-[#909399]">确定后可在图纸计划详情中查看 / 下载该图纸。</p>
+      </div>
+      <div class="px-5 py-3 border-t border-[#EBEEF5] flex justify-end gap-2">
+        <button type="button" onclick="closeLinkPlanModal()" class="px-4 h-8 rounded border border-[#DCDFE6] bg-white text-[#606266] cursor-pointer">取消</button>
+        <button type="button" onclick="confirmLinkPlan()" class="px-4 h-8 rounded bg-[#1677FF] hover:bg-[#0958D9] text-white font-medium cursor-pointer">确定</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 大屏详情弹窗 -->
+  <div id="bs-modal" class="hidden fixed inset-0 z-50 bg-black/55 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="ivory-card max-w-lg w-full p-5 space-y-3 border-2 border-[#F5C542]">
+      <div class="flex items-center justify-between border-b border-[#C8161D]/15 pb-2">
+        <h4 id="bs-modal-title" class="text-base font-bold text-[#C8161D]"></h4>
+        <button onclick="closeBsModal()" class="w-7 h-7 rounded-full hover:bg-[#FFF0F0] text-[#6B5353] flex items-center justify-center cursor-pointer text-sm font-bold">✕</button>
+      </div>
+      <p id="bs-modal-body" class="text-sm text-[#2B1212] whitespace-pre-line leading-relaxed"></p>
+      <div class="flex justify-end pt-2">
+        <button onclick="closeBsModal()" class="px-4 py-1.5 rounded-lg text-xs font-semibold bg-[#C8161D] text-white hover:bg-[#9E0B10] cursor-pointer">关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==================== 同源业务数据（与第一版大屏数字 100% 对齐） ====================
+    // 风险台账共 24 条：招投标(5)、变更签证(6)、物资采购(4)、计量支付(5)、质量验收(4)
+    // 等级分布：高风险(4)、中风险(9)、低风险(11)
+    const db = {
+      news: [
+        { id: 1, cover: "党建联建", title: "“传承红色信仰深化支部联建 赋能工程实践”支部联建共建活动", summary: "2026年3月19-20日，深化支部联建共建，传承红色信仰，赋能项目工程实...", date: "2026-03-19", created: "2026-07-02 10:27:15" },
+        { id: 2, cover: "联学联建", title: "“赓续红色血脉，党业融合发展”联学联建活动", summary: "2025年10月23-24日，积极开展联学联建，传承红色血脉，推动党建与业...", date: "2025-10-23", created: "2026-07-02 10:28:29" },
+        { id: 3, cover: "排涝杯", title: "2025年缙云县“水利排涝杯”篮球赛", summary: "2025年6月，参加缙云县“水利排涝杯”篮球赛，展现水利人团结协作与拼搏...", date: "2025-06-10", created: "2026-07-02 10:29:20" },
+        { id: 4, cover: "安全生产", title: "“安全生产月”系列活动", summary: "2025年6月，紧扣安全主题开展系列宣传与实践活动，切实筑牢工程安全防...", date: "2025-06-05", created: "2026-07-02 10:30:57" },
+        { id: 5, cover: "走访慰问", title: "开展孤寡老人走访慰问活动", summary: "2024年10月，组织党员志愿者深入社区开展孤寡老人走访慰问，传递组织...", date: "2024-10-15", created: "2026-07-02 10:31:49" }
+      ],
+      members: [
+        { id: 1, name: "王若愚", joinDate: "2022.11.24", motto: "求知若饥，虚心若愚", created: "2026-07-01 20:40:14" },
+        { id: 2, name: "程力群", joinDate: "2022.11.14", motto: "时光知味，岁月沉香", created: "2026-07-01 20:37:23" },
+        { id: 3, name: "王全", joinDate: "2022.11.14", motto: "征途如虹，浩荡前行", created: "2026-07-01 20:41:06" },
+        { id: 4, name: "周涛", joinDate: "2020.12.8", motto: "行远自迩，笃行不怠", created: "2026-07-01 20:42:36" },
+        { id: 5, name: "赵飞洋", joinDate: "2016.10", motto: "致崇惟志，业广惟勤", created: "2026-07-01 20:42:09" },
+        { id: 6, name: "丁陆伟", joinDate: "1999.11", motto: "抱朴守拙，行稳致远", created: "2026-07-01 20:41:42" }
+      ],
+      risk: [
+        // 招投标 (5项: 高1 中2 低2)
+        { id: 1, stage: "招投标", name: "招标文件设置倾向性或排他性条款", level: "高风险", measure: "实行招标文件法务+纪检双重前置审查", owner: "招标采购组", status: "受控", created: "2026-07-05 09:15:20" },
+        { id: 2, stage: "招投标", name: "评标专家信息泄露或围标串标风险", level: "中风险", measure: "全流程电子化交易+异常标书雷同度比对", owner: "纪检监督岗", status: "受控", created: "2026-07-05 09:18:10" },
+        { id: 3, stage: "招投标", name: "最高投标限价编制把关不严", level: "中风险", measure: "第三方造价复核+双人交叉校审留痕", owner: "造价合约部", status: "受控", created: "2026-07-05 09:20:05" },
+        { id: 4, stage: "招投标", name: "招标代理机构选聘及履职监管不到位", level: "低风险", measure: "比选入库+代理服务过程考核留痕", owner: "招标采购组", status: "受控", created: "2026-07-05 09:22:30" },
+        { id: 5, stage: "招投标", name: "中标后转包或违法分包管控缺位", level: "低风险", measure: "关键人员实名考勤+履约承诺核查", owner: "现场管理部", status: "受控", created: "2026-07-05 09:25:12" },
+        // 变更签证 (6项: 高2 中2 低2)
+        { id: 6, stage: "变更签证", name: "无依据变更或虚假工程量签证套取资金", level: "高风险", measure: "实行“先审批后实施”+现场四方影像联签", owner: "工程技术部", status: "重点管控", created: "2026-07-05 09:30:44" },
+        { id: 7, stage: "变更签证", name: "重大设计变更未按规定履行专家论证程序", level: "高风险", measure: "超限额变更强制触发“三重一大”上会审批", owner: "项目总工办", status: "重点管控", created: "2026-07-05 09:33:15" },
+        { id: 8, stage: "变更签证", name: "化整为零规避重大变更审批权限", level: "中风险", measure: "累计变更额度自动预警+同部位合并核算", owner: "造价合约部", status: "重点管控", created: "2026-07-05 09:36:00" },
+        { id: 9, stage: "变更签证", name: "变更单价套用不合理或高估冒算", level: "中风险", measure: "严格执行合同清单组价及造价咨询审核", owner: "造价合约部", status: "重点管控", created: "2026-07-05 09:38:22" },
+        { id: 10, stage: "变更签证", name: "变更台账未及时归档导致结算扯皮", level: "低风险", measure: "变更签发7日内上传电子台账留存", owner: "资料合约岗", status: "重点管控", created: "2026-07-05 09:40:10" },
+        { id: 11, stage: "变更签证", name: "现场零星用工及机械台班签证核实不严", level: "低风险", measure: "监理每日旁站核签+附现场起止照片", owner: "工程监理部", status: "重点管控", created: "2026-07-05 09:41:50" },
+        // 物资采购 (4项: 中2 低2)
+        { id: 12, stage: "物资采购", name: "乙供/甲供材品牌档次擅自降标代换", level: "中风险", measure: "材料进场核验出厂证明+监理见证取样送检", owner: "物资管理部", status: "受控", created: "2026-07-05 09:45:05" },
+        { id: 13, stage: "物资采购", name: "大宗物资采购询价不充分、价格虚高", level: "中风险", measure: "建立合格供方名录库+三方比价机制", owner: "采购专员", status: "受控", created: "2026-07-05 09:48:18" },
+        { id: 14, stage: "物资采购", name: "进场材料数量清点把关不严", level: "低风险", measure: "地磅数据自动采集+双人收料签字确认", owner: "物资管理部", status: "受控", created: "2026-07-05 09:50:40" },
+        { id: 15, stage: "物资采购", name: "甲供材剩余物资退库与核销不规范", level: "低风险", measure: "月度盘点对账+退库台账闭环核销", owner: "物资管理部", status: "受控", created: "2026-07-05 09:52:11" },
+        // 计量支付 (5项: 高1 中2 低2)
+        { id: 16, stage: "计量支付", name: "超进度计量支付或未完工程提前付款", level: "高风险", measure: "进度支付须附监理月报及形象进度核验单", owner: "财务合约部", status: "重点管控", created: "2026-07-05 10:08:19" },
+        { id: 17, stage: "计量支付", name: "农民工工资专户资金挪用或拖欠风险", level: "中风险", measure: "专户专账管理+银行代发流水月度核查", owner: "劳资专管员", status: "重点管控", created: "2026-07-05 10:10:02" },
+        { id: 18, stage: "计量支付", name: "工程预付款扣回不及时导致资金风险", level: "中风险", measure: "系统按合同节点自动计算扣回比例", owner: "财务合约部", status: "重点管控", created: "2026-07-05 10:12:45" },
+        { id: 19, stage: "计量支付", name: "支付审批附件资料缺漏或签章不全", level: "低风险", measure: "线上审批必传清单校验+财务复核", owner: "财务合约部", status: "重点管控", created: "2026-07-05 10:14:20" },
+        { id: 20, stage: "计量支付", name: "质保金预留比例与返还条件把关不严", level: "低风险", measure: "严格按竣工结算审计结论及缺陷期满返还", owner: "造价合约部", status: "重点管控", created: "2026-07-05 10:16:00" },
+        // 质量验收 (4项: 中1 低3)
+        { id: 21, stage: "质量验收", name: "隐蔽工程未经验收擅自覆盖或验收走过场", level: "中风险", measure: "推行举牌验收+影像资料绑定单元工程归档", owner: "质量安全部", status: "受控", created: "2026-07-05 10:19:33" },
+        { id: 22, stage: "质量验收", name: "平行检测及见证取样送检弄虚作假", level: "低风险", measure: "检测报告防伪码核验+监理全程旁站见证", owner: "工程监理部", status: "受控", created: "2026-07-05 10:22:10" },
+        { id: 23, stage: "质量验收", name: "分部验收整改意见未闭环即签字通过", level: "低风险", measure: "整改复验销号后方可签发验收证书", owner: "质量安全部", status: "受控", created: "2026-07-05 10:24:50" },
+        { id: 24, stage: "质量验收", name: "工程质量检测第三方机构关联利益风险", level: "低风险", measure: "执行回避制度+独立委托第三方检测", owner: "项目总工办", status: "受控", created: "2026-07-05 10:26:18" }
+      ],
+      check: [
+        { id: 1, checkDate: "2026-12-03", topic: "第四季度工程资金计量支付专项督查", stage: "计量支付", unit: "财务合约部 / 施工一标", issues: 0, status: "正常（无需整改）", inspector: "纪检监督小组" },
+        { id: 2, checkDate: "2026-11-18", topic: "设计变更与现场签证合规性例行巡查", stage: "变更签证", unit: "工程技术部 / 监理部", issues: 0, status: "正常（无需整改）", inspector: "纪检监督小组" },
+        { id: 3, checkDate: "2026-10-25", topic: "大宗主材采购比价及进场复检抽查", stage: "物资采购", unit: "物资管理部", issues: 0, status: "正常（无需整改）", inspector: "纪检监督小组" },
+        { id: 4, checkDate: "2026-09-28", topic: "第三季度隐蔽工程举牌验收专项检查", stage: "质量验收", unit: "质量安全部 / 施工一标", issues: 0, status: "正常（无需整改）", inspector: "纪检监督小组" },
+        { id: 5, checkDate: "2026-08-22", topic: "农民工工资专户银行代发流水核查", stage: "计量支付", unit: "劳资专管员 / 施工总包", issues: 0, status: "正常（无需整改）", inspector: "纪检监督小组" },
+        { id: 6, checkDate: "2026-07-19", topic: "施工分包合同备案及关键人员到岗核查", stage: "招投标", unit: "招标采购组 / 现场管理部", issues: 0, status: "正常（无需整改）", inspector: "纪检监督小组" },
+        { id: 7, checkDate: "2026-06-25", topic: "第二季度工程变更台账归档专项抽查", stage: "变更签证", unit: "资料合约岗", issues: 0, status: "正常（无需整改）", inspector: "纪检监督小组" },
+        { id: 8, checkDate: "2026-05-21", topic: "钢材水泥等甲供材进场台账与磅单比对", stage: "物资采购", unit: "物资管理部", issues: 0, status: "正常（无需整改）", inspector: "纪检监督小组" },
+        { id: 9, checkDate: "2026-04-16", topic: "平行检测报告真实性及送检留痕核验", stage: "质量验收", unit: "工程监理部", issues: 0, status: "正常（无需整改）", inspector: "纪检监督小组" },
+        { id: 10, checkDate: "2026-03-27", topic: "第一季度进度款支付审批合规性审查", stage: "计量支付", unit: "财务合约部", issues: 0, status: "正常（无需整改）", inspector: "纪检监督小组" },
+        { id: 11, checkDate: "2026-02-20", topic: "年度重点岗位廉洁承诺书签署全覆盖核查", stage: "招投标", unit: "各参建单位", issues: 0, status: "正常（无需整改）", inspector: "纪检监督小组" },
+        { id: 12, checkDate: "2026-01-15", topic: "开年招标采购制度执行情况前置检查", stage: "招投标", unit: "招标采购组", issues: 0, status: "正常（无需整改）", inspector: "纪检监督小组" }
+      ],
+      edu: [
+        { id: 1, type: "廉洁承诺", title: "建设单位（项目公司）", scope: "10 / 10人", rate: "100%", date: "2026-03-10", summary: "项目公司全体管理人员及关键岗位签署廉洁承诺书", created: "2026-07-03 14:10:00" },
+        { id: 2, type: "廉洁承诺", title: "施工总包单位", scope: "12 / 12人", rate: "100%", date: "2026-03-15", summary: "项目经理、技术负责人、预算及材料岗全员签署", created: "2026-07-03 14:15:22" },
+        { id: 3, type: "廉洁承诺", title: "工程监理单位", scope: "6 / 6人", rate: "100%", date: "2026-03-16", summary: "总监理工程师及各专业监理工程师签署廉洁自律承诺", created: "2026-07-03 14:18:40" },
+        { id: 4, type: "廉洁承诺", title: "勘察设计单位", scope: "4 / 4人", rate: "100%", date: "2026-03-18", summary: "设计代表及驻场服务人员签署设计变更廉洁承诺", created: "2026-07-03 14:21:05" },
+        { id: 5, type: "警示教育", thumbKind: "meeting", title: "开展工地“廉洁自律·警钟长鸣”专题警示教育会", scope: "参建各方关键岗位", date: "2026-11-20", summary: "组织项目公司及参建单位关键岗位开展警示教育，筑牢工地廉洁思想防线。", created: "2026-11-21 09:05:12" },
+        { id: 6, type: "警示教育", thumbKind: "pledge", title: "参建四方签订工程建设廉政责任状暨集体廉政谈话", scope: "参建四方负责人", date: "2026-10-18", summary: "压实建设、施工、监理、设计四方廉政责任边界，建立廉洁联建共防机制。", created: "2026-10-19 11:20:00" },
+        { id: 7, type: "警示教育", thumbKind: "case", title: "组织观看水利工程领域违纪违法典型案例警示片", scope: "全体党员及骨干", date: "2026-09-12", summary: "以案促改、以案明纪，强化工程招标、变更签证及资金支付纪律意识。", created: "2026-09-13 15:30:18" }
+      ],
+      supervision: {
+        phone: "0578-8886123",
+        email: "qianzheng@water-proj.gov.cn"
+      },
+      // 技术管理 · 图纸分类树（图纸管理 / 图纸计划共用同一套）
+      categories: [
+        { id: "sg01", name: "SG01 拦河坝", parentId: null },
+        { id: "sg01-01", name: "01 拦河坝结构图", parentId: "sg01" },
+        { id: "sg01-02", name: "02 大坝开挖图(施工图)", parentId: "sg01" },
+        { id: "sg01-03", name: "03 防渗系统施工图", parentId: "sg01" }
+      ],
+      // 质量管理 · 项目划分树（计划弹窗关联）
+      projectWbs: [
+        { id: "wbs-root", name: "浙江省缙云县棠溪水库工程", parentId: null, level: 0 },
+        { id: "wbs-dam", name: "★拦河坝及溢洪道工程", parentId: "wbs-root", level: 1 },
+        { id: "wbs-dam-1", name: "地基开挖与处理", parentId: "wbs-dam", level: 2 },
+        { id: "wbs-dam-2", name: "△趾板及周边缝止水", parentId: "wbs-dam", level: 2 },
+        { id: "wbs-dam-3", name: "堆石体", parentId: "wbs-dam", level: 2 },
+        { id: "wbs-dam-4", name: "面板", parentId: "wbs-dam", level: 2 },
+        { id: "wbs-dam-5", name: "接缝止水", parentId: "wbs-dam", level: 2 },
+        { id: "wbs-dam-6", name: "溢洪道", parentId: "wbs-dam", level: 2 },
+        { id: "wbs-tunnel", name: "★导流兼放空隧洞工程", parentId: "wbs-root", level: 1 },
+        { id: "wbs-tunnel-1", name: "进水口", parentId: "wbs-tunnel", level: 2 },
+        { id: "wbs-tunnel-2", name: "洞身开挖衬砌", parentId: "wbs-tunnel", level: 2 },
+        { id: "wbs-tunnel-3", name: "出口消能", parentId: "wbs-tunnel", level: 2 },
+        { id: "wbs-plant", name: "★发电厂房工程", parentId: "wbs-root", level: 1 },
+        { id: "wbs-plant-1", name: "主厂房", parentId: "wbs-plant", level: 2 },
+        { id: "wbs-plant-2", name: "副厂房", parentId: "wbs-plant", level: 2 }
+      ],
+      drawings: [
+        { id: 1, categoryId: "sg01-01", name: "SK1209S-SG0102-16A 趾板及坝顶结构面", owner: "超级管理员", completeDate: "2024-09-01", file: "SK1209S-SG0102-16A.pdf", approval: "-", planId: 1, source: "计划上传", created: "2024-09-01" },
+        { id: 2, categoryId: "sg01-01", name: "SK1209S-SG0102-01 趾板配筋图", owner: "李工", completeDate: "2024-09-10", file: "SK1209S-SG0102-01.pdf", approval: "-", planId: 1, source: "图纸关联", created: "2024-09-10" },
+        { id: 3, categoryId: "sg01-01", name: "SK1209S-SG0102-02 坝顶结构图", owner: "王工", completeDate: "2024-08-12", file: "SK1209S-SG0102-02.pdf", approval: "审批单-02.pdf", planId: 3, source: "计划上传", created: "2024-08-12" },
+        { id: 4, categoryId: "sg01-01", name: "SK1209S-SG0102-03 廊道布置图", owner: "王工", completeDate: "2024-08-15", file: "SK1209S-SG0102-03.pdf", approval: "-", planId: 3, source: "计划上传", created: "2024-08-15" },
+        { id: 5, categoryId: "sg01-01", name: "SK1209S-SG0102-04 坝体剖面图", owner: "王工", completeDate: "2024-08-16", file: "SK1209S-SG0102-04.pdf", approval: "-", planId: 3, source: "图纸关联", created: "2024-08-16" },
+        { id: 6, categoryId: "sg01-01", name: "SK1209S-SG0102-05 上游面板图", owner: "王工", completeDate: "2024-08-17", file: "SK1209S-SG0102-05.pdf", approval: "-", planId: 3, source: "计划上传", created: "2024-08-17" },
+        { id: 7, categoryId: "sg01-01", name: "SK1209S-SG0102-06 下游护坡图", owner: "王工", completeDate: "2024-08-18", file: "SK1209S-SG0102-06.pdf", approval: "-", planId: 3, source: "计划上传", created: "2024-08-18" },
+        { id: 8, categoryId: "sg01-02", name: "SK1209S-SG0103-01 开挖分区图", owner: "赵工", completeDate: "2024-10-08", file: "SK1209S-SG0103-01.pdf", approval: "-", planId: null, source: "图纸管理", created: "2024-10-08" }
+      ],
+      plans: [
+        { id: 1, categoryId: "sg01-01", wbsId: "wbs-dam-2", name: "01拦河坝结构图·首批出图", owner: "张工", planDate: "2024-09-30", actualDate: "", plannedCount: 4, remark: "含趾板、坝顶结构面等", created: "2024-08-01" },
+        { id: 2, categoryId: "sg01-01", wbsId: "wbs-dam-2", name: "01拦河坝结构图·细部补充", owner: "李工", planDate: "2026-12-20", actualDate: "", plannedCount: 3, remark: "细部节点补充出图", created: "2024-10-01" },
+        { id: 3, categoryId: "sg01-01", wbsId: "wbs-dam-4", name: "01拦河坝结构图·已归档批次", owner: "王工", planDate: "2024-08-20", actualDate: "2024-08-18", plannedCount: 5, remark: "首批归档图纸", created: "2024-07-01" },
+        { id: 4, categoryId: "sg01-02", wbsId: "wbs-dam-1", name: "02大坝开挖图·施工图计划", owner: "赵工", planDate: "2026-11-30", actualDate: "", plannedCount: 2, remark: "", created: "2026-09-01" }
+      ]
+    };
+
+    let currentMenu = "risk";
+    let currentPage = 1;
+    const pageSize = 10;
+    let editingId = null;
+    let modalType = null;
+    let currentAppModule = "party";
+    let currentTechMenu = "plans";
+    let currentCategoryId = "sg01-01";
+    let techPage = 1;
+    let currentPlanId = null;
+    let linkingDrawingId = null;
+    const TECH_TODAY = "2026-12-07";
+
+    // ==================== 后台左侧菜单与表格 ====================
+    function selectMenu(menu) {
+      if (currentAppModule !== "party") switchAppModule("party");
+      currentMenu = menu;
+      currentPage = 1;
+      ["news", "members", "risk", "check", "edu"].forEach(m => {
+        const el = document.getElementById("nav-" + m);
+        if (m === menu) {
+          el.className = "nav-item whitespace-nowrap text-left px-6 py-3 transition-colors cursor-pointer bg-[#E6F4FF] text-[#1677FF] font-medium md:border-r-[3px] md:border-[#1677FF]";
+        } else {
+          el.className = "nav-item whitespace-nowrap text-left px-6 py-3 transition-colors cursor-pointer text-[#606266] hover:bg-[#F5F7FA]";
+        }
+      });
+      document.getElementById("extra-action-btn").classList.toggle("hidden", menu !== "edu");
+      renderFilters();
+      renderTable();
+    }
+
+    function renderFilters() {
+      const box = document.getElementById("filter-bar");
+      if (currentMenu === "news") {
+        box.innerHTML = `<span class="text-[#606266]">动态标题</span><input id="f-kw" type="text" placeholder="请输入" class="h-8 w-44 px-2.5 rounded border border-[#DCDFE6] focus:outline-none focus:border-[#1677FF]" />${actionBtns()}`;
+      } else if (currentMenu === "members") {
+        box.innerHTML = `<span class="text-[#606266]">党员姓名</span><input id="f-kw" type="text" placeholder="请输入" class="h-8 w-44 px-2.5 rounded border border-[#DCDFE6] focus:outline-none focus:border-[#1677FF]" />${actionBtns()}`;
+      } else if (currentMenu === "risk") {
+        box.innerHTML = `
+          <span class="text-[#606266]">建设环节</span>
+          <select id="f-stage" class="h-8 px-2 rounded border border-[#DCDFE6] bg-white focus:outline-none focus:border-[#1677FF]">
+            <option value="">全部环节</option><option value="招投标">招投标</option><option value="变更签证">变更签证</option><option value="物资采购">物资采购</option><option value="计量支付">计量支付</option><option value="质量验收">质量验收</option>
+          </select>
+          <span class="text-[#606266]">风险等级</span>
+          <select id="f-level" class="h-8 px-2 rounded border border-[#DCDFE6] bg-white focus:outline-none focus:border-[#1677FF]">
+            <option value="">全部等级</option><option value="高风险">高风险</option><option value="中风险">中风险</option><option value="低风险">低风险</option>
+          </select>
+          <span class="text-[#606266]">风险点</span>
+          <input id="f-kw" type="text" placeholder="请输入关键词" class="h-8 w-40 px-2.5 rounded border border-[#DCDFE6] focus:outline-none focus:border-[#1677FF]" />
+          ${actionBtns()}
+        `;
+      } else if (currentMenu === "check") {
+        box.innerHTML = `
+          <span class="text-[#606266]">检查结果</span>
+          <select id="f-result" class="h-8 px-2 rounded border border-[#DCDFE6] bg-white focus:outline-none focus:border-[#1677FF]">
+            <option value="">全部</option><option value="0">正常（0问题）</option><option value="1">发现问题</option>
+          </select>
+          <span class="text-[#606266]">检查主题</span>
+          <input id="f-kw" type="text" placeholder="请输入检查主题/单位" class="h-8 w-44 px-2.5 rounded border border-[#DCDFE6] focus:outline-none focus:border-[#1677FF]" />
+          ${actionBtns()}
+        `;
+      } else if (currentMenu === "edu") {
+        box.innerHTML = `
+          <span class="text-[#606266]">记录类型</span>
+          <select id="f-type" class="h-8 px-2 rounded border border-[#DCDFE6] bg-white focus:outline-none focus:border-[#1677FF]">
+            <option value="">全部类型</option><option value="廉洁承诺">廉洁承诺</option><option value="警示教育">警示教育</option>
+          </select>
+          <span class="text-[#606266]">主题/单位</span>
+          <input id="f-kw" type="text" placeholder="请输入名称" class="h-8 w-44 px-2.5 rounded border border-[#DCDFE6] focus:outline-none focus:border-[#1677FF]" />
+          ${actionBtns()}
+        `;
+      }
+    }
+
+    function actionBtns() {
+      return `
+        <button onclick="currentPage=1; renderTable();" class="px-3.5 h-8 rounded bg-[#1677FF] hover:bg-[#0958D9] text-white font-medium cursor-pointer">搜索</button>
+        <button onclick="resetFilters()" class="px-3.5 h-8 rounded border border-[#DCDFE6] bg-white hover:bg-[#F5F7FA] text-[#606266] cursor-pointer">重置</button>
+        <button onclick="openFormModal()" class="px-3.5 h-8 rounded bg-[#1677FF] hover:bg-[#0958D9] text-white font-medium cursor-pointer">新增</button>
+      `;
+    }
+
+    function resetFilters() {
+      currentPage = 1;
+      renderFilters();
+      renderTable();
+    }
+
+    function getFilteredRows() {
+      const kw = (document.getElementById("f-kw")?.value || "").trim().toLowerCase();
+      if (currentMenu === "news") return db.news.filter(r => !kw || r.title.toLowerCase().includes(kw));
+      if (currentMenu === "members") return db.members.filter(r => !kw || r.name.toLowerCase().includes(kw));
+      if (currentMenu === "risk") {
+        const st = document.getElementById("f-stage")?.value || "";
+        const lv = document.getElementById("f-level")?.value || "";
+        return db.risk.filter(r => (!st || r.stage === st) && (!lv || r.level === lv) && (!kw || r.name.toLowerCase().includes(kw)));
+      }
+      if (currentMenu === "check") {
+        const res = document.getElementById("f-result")?.value || "";
+        return db.check.filter(r => {
+          const matchRes = !res || (res === "0" ? r.issues === 0 : r.issues > 0);
+          return matchRes && (!kw || r.topic.toLowerCase().includes(kw) || r.unit.toLowerCase().includes(kw));
+        });
+      }
+      if (currentMenu === "edu") {
+        const tp = document.getElementById("f-type")?.value || "";
+        return db.edu.filter(r => (!tp || r.type === tp) && (!kw || r.title.toLowerCase().includes(kw)));
+      }
+      return [];
+    }
+
+    function renderTable() {
+      const thead = document.getElementById("table-head");
+      const tbody = document.getElementById("table-body");
+      const allRows = getFilteredRows();
+      const totalPages = Math.max(1, Math.ceil(allRows.length / pageSize));
+      if (currentPage > totalPages) currentPage = totalPages;
+      const start = (currentPage - 1) * pageSize;
+      const rows = allRows.slice(start, start + pageSize);
+
+      if (currentMenu === "news") {
+        thead.innerHTML = `<tr><th class="py-3 px-3 w-14">序号</th><th class="py-3 px-3 w-28">封面图</th><th class="py-3 px-3 text-left">标题</th><th class="py-3 px-3 text-left">简要描述</th><th class="py-3 px-3 w-28">活动日期</th><th class="py-3 px-3 w-40">创建时间</th><th class="py-3 px-3 w-32">操作</th></tr>`;
+        tbody.innerHTML = rows.map((r, i) => `
+          <tr class="hover:bg-[#F5F7FA]">
+            <td class="py-2.5 px-3">${start + i + 1}</td>
+            <td class="py-2.5 px-3"><div class="mx-auto w-20 h-11 rounded bg-[#FFF1EE] border border-[#FADBD8] text-[#C81D25] flex items-center justify-center font-medium">${r.cover}</div></td>
+            <td class="py-2.5 px-3 text-left font-medium">${r.title}</td>
+            <td class="py-2.5 px-3 text-left text-[#606266]">${r.summary}</td>
+            <td class="py-2.5 px-3 tabular-nums">${r.date}</td>
+            <td class="py-2.5 px-3 tabular-nums text-[#606266]">${r.created}</td>
+            <td class="py-2.5 px-3 whitespace-nowrap">${rowActions(r.id)}</td>
+          </tr>`).join("");
+        document.getElementById("sync-hint").textContent = "同步说明：该模块数据驱动「智慧党建大屏 → 工作动态」";
+      } else if (currentMenu === "members") {
+        thead.innerHTML = `<tr><th class="py-3 px-3 w-14">序号</th><th class="py-3 px-3 w-24">头像</th><th class="py-3 px-3 w-28">姓名</th><th class="py-3 px-3 w-32">入党时间</th><th class="py-3 px-3 text-left">人生格言</th><th class="py-3 px-3 w-40">创建时间</th><th class="py-3 px-3 w-32">操作</th></tr>`;
+        tbody.innerHTML = rows.map((r, i) => `
+          <tr class="hover:bg-[#F5F7FA]">
+            <td class="py-2.5 px-3">${start + i + 1}</td>
+            <td class="py-2.5 px-3"><div class="mx-auto w-10 h-10 rounded-full bg-[#FDECEC] border border-[#F5B7B1] text-[#C81D25] flex items-center justify-center font-bold">${r.name[0]}</div></td>
+            <td class="py-2.5 px-3 font-medium">${r.name}</td>
+            <td class="py-2.5 px-3 tabular-nums">${r.joinDate}</td>
+            <td class="py-2.5 px-3 text-left">${r.motto}</td>
+            <td class="py-2.5 px-3 tabular-nums text-[#606266]">${r.created}</td>
+            <td class="py-2.5 px-3 whitespace-nowrap">${rowActions(r.id)}</td>
+          </tr>`).join("");
+        document.getElementById("sync-hint").textContent = "同步说明：该模块数据驱动「智慧党建大屏 → 党员概况」";
+      } else if (currentMenu === "risk") {
+        thead.innerHTML = `<tr><th class="py-3 px-3 w-14">序号</th><th class="py-3 px-3 w-24">建设环节</th><th class="py-3 px-3 text-left">风险点名称</th><th class="py-3 px-3 w-24">风险等级</th><th class="py-3 px-3 text-left">防控措施</th><th class="py-3 px-3 w-28">责任部门</th><th class="py-3 px-3 w-24">管控状态</th><th class="py-3 px-3 w-36">创建时间</th><th class="py-3 px-3 w-32">操作</th></tr>`;
+        tbody.innerHTML = rows.map((r, i) => {
+          const lvClass = r.level === "高风险" ? "bg-[#FFF1F0] text-[#CF1322] border-[#FFA39E]" : r.level === "中风险" ? "bg-[#FFFBE6] text-[#D48806] border-[#FFE58F]" : "bg-[#F6FFED] text-[#389E0D] border-[#B7EB8F]";
+          const stClass = r.status === "重点管控" ? "text-[#D48806] font-semibold" : "text-[#389E0D] font-medium";
+          return `
+            <tr class="hover:bg-[#F5F7FA]">
+              <td class="py-2.5 px-3">${start + i + 1}</td>
+              <td class="py-2.5 px-3 font-medium">${r.stage}</td>
+              <td class="py-2.5 px-3 text-left font-medium">${r.name}</td>
+              <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded border ${lvClass}">${r.level}</span></td>
+              <td class="py-2.5 px-3 text-left text-[#606266]">${r.measure}</td>
+              <td class="py-2.5 px-3">${r.owner}</td>
+              <td class="py-2.5 px-3 ${stClass}">${r.status}</td>
+              <td class="py-2.5 px-3 tabular-nums text-[#606266]">${r.created}</td>
+              <td class="py-2.5 px-3 whitespace-nowrap">${rowActions(r.id)}</td>
+            </tr>`;
+        }).join("");
+        document.getElementById("sync-hint").textContent = "大屏联动：统计风险点总数与高/中/低分布，并汇总至大屏「建设过程关键环节廉政风险管控」概念图";
+      } else if (currentMenu === "check") {
+        thead.innerHTML = `<tr><th class="py-3 px-3 w-14">序号</th><th class="py-3 px-3 w-28">检查日期</th><th class="py-3 px-3 text-left">检查主题</th><th class="py-3 px-3 w-24">关联环节</th><th class="py-3 px-3 w-40">被检单位</th><th class="py-3 px-3 w-24">发现问题数</th><th class="py-3 px-3 w-36">整改闭环状态</th><th class="py-3 px-3 w-28">检查人</th><th class="py-3 px-3 w-32">操作</th></tr>`;
+        tbody.innerHTML = rows.map((r, i) => `
+          <tr class="hover:bg-[#F5F7FA]">
+            <td class="py-2.5 px-3">${start + i + 1}</td>
+            <td class="py-2.5 px-3 tabular-nums">${r.checkDate}</td>
+            <td class="py-2.5 px-3 text-left font-medium">${r.topic}</td>
+            <td class="py-2.5 px-3">${r.stage}</td>
+            <td class="py-2.5 px-3 text-[#606266]">${r.unit}</td>
+            <td class="py-2.5 px-3 font-bold ${r.issues === 0 ? 'text-[#389E0D]' : 'text-[#CF1322]'}">${r.issues} 项</td>
+            <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded border ${r.issues === 0 ? 'bg-[#F6FFED] text-[#389E0D] border-[#B7EB8F]' : 'bg-[#FFFBE6] text-[#D48806] border-[#FFE58F]'}">${r.status}</span></td>
+            <td class="py-2.5 px-3">${r.inspector}</td>
+            <td class="py-2.5 px-3 whitespace-nowrap">${rowActions(r.id)}</td>
+          </tr>`).join("");
+        document.getElementById("sync-hint").textContent = "大屏联动：汇总「累计专项督查次数」「待整改事项数」「整改闭环率」统计指标";
+      } else if (currentMenu === "edu") {
+        thead.innerHTML = `<tr><th class="py-3 px-3 w-14">序号</th><th class="py-3 px-3 w-24">封面/附件</th><th class="py-3 px-3 w-24">记录类型</th><th class="py-3 px-3 text-left">参建单位 / 活动主题</th><th class="py-3 px-3 w-32">签署人数 / 范围</th><th class="py-3 px-3 text-left">简要说明</th><th class="py-3 px-3 w-28">日期</th><th class="py-3 px-3 w-32">操作</th></tr>`;
+        tbody.innerHTML = rows.map((r, i) => `
+          <tr class="hover:bg-[#F5F7FA]">
+            <td class="py-2.5 px-3">${start + i + 1}</td>
+            <td class="py-2.5 px-3"><div class="mx-auto w-16 h-9 rounded border flex items-center justify-center text-xs ${r.type === '廉洁承诺' ? 'bg-[#FFFBE6] border-[#FFE58F] text-[#D48806]' : 'bg-[#FFF1F0] border-[#FFA39E] text-[#CF1322]'}">${r.type === '廉洁承诺' ? 'PDF附件' : '活动照片'}</div></td>
+            <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-[#F5F7FA] border border-[#E5E7EB]">${r.type}</span></td>
+            <td class="py-2.5 px-3 text-left font-medium">${r.title}</td>
+            <td class="py-2.5 px-3 font-medium text-[#1677FF]">${r.scope}</td>
+            <td class="py-2.5 px-3 text-left text-[#606266]">${r.summary}</td>
+            <td class="py-2.5 px-3 tabular-nums">${r.date}</td>
+            <td class="py-2.5 px-3 whitespace-nowrap">${rowActions(r.id)}</td>
+          </tr>`).join("");
+        document.getElementById("sync-hint").textContent = "大屏联动：「廉洁承诺」驱动参建各方廉洁责任落实；「警示教育」驱动右上角清廉教育动态";
+      }
+
+      if (rows.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="9" class="py-8 text-[#909399]">暂无符合条件的数据</td></tr>`;
+      }
+
+      // 分页渲染
+      const pagesHtml = Array.from({ length: totalPages }, (_, idx) => {
+        const p = idx + 1;
+        const active = p === currentPage;
+        return `<button onclick="currentPage=${p}; renderTable();" class="w-7 h-7 rounded border ${active ? 'border-[#1677FF] text-[#1677FF] font-semibold' : 'border-[#DCDFE6] text-[#606266] hover:border-[#1677FF]'} flex items-center justify-center cursor-pointer">${p}</button>`;
+      }).join("");
+
+      document.getElementById("pagination-bar").innerHTML = `
+        <span>共 ${allRows.length} 条</span>
+        <button onclick="if(currentPage>1){currentPage--;renderTable();}" class="w-7 h-7 rounded border border-[#DCDFE6] ${currentPage===1?'text-[#C0C4CC]':'text-[#606266] hover:border-[#1677FF]'} flex items-center justify-center cursor-pointer">&lt;</button>
+        ${pagesHtml}
+        <button onclick="if(currentPage<${totalPages}){currentPage++;renderTable();}" class="w-7 h-7 rounded border border-[#DCDFE6] ${currentPage===totalPages?'text-[#C0C4CC]':'text-[#606266] hover:border-[#1677FF]'} flex items-center justify-center cursor-pointer">&gt;</button>
+        <div class="px-2.5 h-7 rounded border border-[#DCDFE6] flex items-center gap-1.5 text-[#606266]"><span>10 条/页</span><span>▾</span></div>
+      `;
+    }
+
+    function rowActions(id) {
+      return `
+        <button onclick="openFormModal(${id})" class="text-[#1677FF] hover:underline mr-2.5 cursor-pointer">✎ 编辑</button>
+        <button onclick="deleteRow(${id})" class="text-[#FF4D4F] hover:underline cursor-pointer">🗑 删除</button>
+      `;
+    }
+
+    function deleteRow(id) {
+      db[currentMenu] = db[currentMenu].filter(r => r.id !== id);
+      renderTable();
+    }
+
+    // ==================== 白底表单弹窗 ====================
+    function openFormModal(id = null) {
+      modalType = "record";
+      editingId = id;
+      const item = id ? db[currentMenu].find(r => r.id === id) : null;
+      document.getElementById("modal-title").textContent = (id ? "编辑" : "新增") + ({
+        news: "工作动态",
+        members: "党员信息",
+        risk: "廉政风险点",
+        check: "廉政监督检查记录",
+        edu: "廉洁责任与教育记录"
+      }[currentMenu]);
+
+      const fields = document.getElementById("modal-fields");
+      const inputCls = "w-full h-8 px-2.5 rounded border border-[#DCDFE6] bg-white text-[#303133]";
+      const areaCls = "w-full p-2 rounded border border-[#DCDFE6] bg-white text-[#303133]";
+
+      if (currentMenu === "risk") {
+        fields.innerHTML = `
+          <div><label class="block mb-1 font-medium">建设环节</label>
+            <select name="stage" class="${inputCls}">
+              ${["招投标","变更签证","物资采购","计量支付","质量验收"].map(s => `<option ${item?.stage===s?"selected":""}>${s}</option>`).join("")}
+            </select></div>
+          <div><label class="block mb-1 font-medium">风险点名称</label>
+            <input name="name" required value="${item?.name || ""}" placeholder="请输入廉政风险点描述" class="${inputCls}" /></div>
+          <div class="grid grid-cols-2 gap-3">
+            <div><label class="block mb-1 font-medium">风险等级</label>
+              <select name="level" class="${inputCls}">
+                ${["高风险","中风险","低风险"].map(l => `<option ${item?.level===l?"selected":""}>${l}</option>`).join("")}
+              </select></div>
+            <div><label class="block mb-1 font-medium">管控状态</label>
+              <select name="status" class="${inputCls}">
+                ${["受控","重点管控"].map(st => `<option ${item?.status===st?"selected":""}>${st}</option>`).join("")}
+              </select></div>
+          </div>
+          <div><label class="block mb-1 font-medium">防控措施</label>
+            <textarea name="measure" rows="2" required placeholder="请输入对应的防控措施" class="${areaCls}">${item?.measure || ""}</textarea></div>
+          <div><label class="block mb-1 font-medium">责任部门/岗位</label>
+            <input name="owner" required value="${item?.owner || ""}" placeholder="例如：工程技术部" class="${inputCls}" /></div>
+        `;
+      } else if (currentMenu === "check") {
+        fields.innerHTML = `
+          <div class="grid grid-cols-2 gap-3">
+            <div><label class="block mb-1 font-medium">检查日期</label>
+              <input name="checkDate" type="date" required value="${item?.checkDate || "2026-12-07"}" class="${inputCls}" /></div>
+            <div><label class="block mb-1 font-medium">关联环节</label>
+              <select name="stage" class="${inputCls}">
+                ${["招投标","变更签证","物资采购","计量支付","质量验收"].map(s => `<option ${item?.stage===s?"selected":""}>${s}</option>`).join("")}
+              </select></div>
+          </div>
+          <div><label class="block mb-1 font-medium">检查主题</label>
+            <input name="topic" required value="${item?.topic || ""}" placeholder="例如：专项督查/例行巡查" class="${inputCls}" /></div>
+          <div class="grid grid-cols-2 gap-3">
+            <div><label class="block mb-1 font-medium">被检单位</label>
+              <input name="unit" required value="${item?.unit || ""}" placeholder="例如：施工一标" class="${inputCls}" /></div>
+            <div><label class="block mb-1 font-medium">发现问题数（默认0）</label>
+              <input name="issues" type="number" min="0" required value="${item?.issues ?? 0}" class="${inputCls}" /></div>
+          </div>
+          <div><label class="block mb-1 font-medium">检查人/小组</label>
+            <input name="inspector" required value="${item?.inspector || "纪检监督小组"}" class="${inputCls}" /></div>
+        `;
+      } else if (currentMenu === "edu") {
+        fields.innerHTML = `
+          <div class="grid grid-cols-2 gap-3">
+            <div><label class="block mb-1 font-medium">记录类型</label>
+              <select name="type" class="${inputCls}">
+                ${["廉洁承诺","警示教育"].map(t => `<option ${item?.type===t?"selected":""}>${t}</option>`).join("")}
+              </select></div>
+            <div><label class="block mb-1 font-medium">日期</label>
+              <input name="date" type="date" required value="${item?.date || "2026-12-07"}" class="${inputCls}" /></div>
+          </div>
+          <div><label class="block mb-1 font-medium">参建单位 / 活动主题</label>
+            <input name="title" required value="${item?.title || ""}" class="${inputCls}" /></div>
+          <div class="grid grid-cols-2 gap-3">
+            <div><label class="block mb-1 font-medium">签署人数 / 参与范围</label>
+              <input name="scope" required value="${item?.scope || "全员签署"}" class="${inputCls}" /></div>
+            <div><label class="block mb-1 font-medium">完成率（廉洁承诺适用）</label>
+              <input name="rate" value="${item?.rate || "100%"}" class="${inputCls}" /></div>
+          </div>
+          <div><label class="block mb-1 font-medium">简要说明</label>
+            <textarea name="summary" rows="2" class="${areaCls}">${item?.summary || ""}</textarea></div>
+        `;
+      } else if (currentMenu === "members") {
+        fields.innerHTML = `
+          <div><label class="block mb-1 font-medium">姓名</label>
+            <input name="name" required value="${item?.name || ""}" class="${inputCls}" /></div>
+          <div><label class="block mb-1 font-medium">入党时间</label>
+            <input name="joinDate" required value="${item?.joinDate || "2024.07.01"}" class="${inputCls}" /></div>
+          <div><label class="block mb-1 font-medium">人生格言</label>
+            <input name="motto" required value="${item?.motto || ""}" class="${inputCls}" /></div>
+        `;
+      } else if (currentMenu === "news") {
+        fields.innerHTML = `
+          <div><label class="block mb-1 font-medium">标题</label>
+            <input name="title" required value="${item?.title || ""}" class="${inputCls}" /></div>
+          <div><label class="block mb-1 font-medium">活动日期</label>
+            <input name="date" type="date" required value="${item?.date || "2026-12-07"}" class="${inputCls}" /></div>
+          <div><label class="block mb-1 font-medium">简要描述</label>
+            <textarea name="summary" rows="2" required class="${areaCls}">${item?.summary || ""}</textarea></div>
+        `;
+      }
+      document.getElementById("form-modal").classList.remove("hidden");
+    }
+
+    function openSupervisionConfig() {
+      modalType = "supervision";
+      const inputCls = "w-full h-8 px-2.5 rounded border border-[#DCDFE6] bg-white text-[#303133]";
+      document.getElementById("modal-title").textContent = "阳光监督举报配置（同步大屏展示）";
+      document.getElementById("modal-fields").innerHTML = `
+        <div><label class="block mb-1 font-medium">监督举报专线</label>
+          <input name="phone" required value="${db.supervision.phone}" class="${inputCls}" /></div>
+        <div><label class="block mb-1 font-medium">纪委监督邮箱</label>
+          <input name="email" required value="${db.supervision.email}" class="${inputCls}" /></div>
+        <p class="text-[#909399]">保存后点击「返回大屏」，可在大屏右上角「码上监督」栏实时查看更新结果。</p>
+      `;
+      document.getElementById("form-modal").classList.remove("hidden");
+    }
+
+    function closeFormModal() {
+      document.getElementById("form-modal").classList.add("hidden");
+    }
+
+    function handleFormSubmit(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const data = Object.fromEntries(fd.entries());
+
+      if (modalType === "supervision") {
+        db.supervision.phone = data.phone;
+        db.supervision.email = data.email;
+        closeFormModal();
+        return;
+      }
+
+      if (modalType === "plan") {
+        data.plannedCount = Number(data.plannedCount || 1);
+        data.wbsId = data.wbsId || "";
+        if (editingId) {
+          const idx = db.plans.findIndex(r => r.id === editingId);
+          if (idx > -1) db.plans[idx] = { ...db.plans[idx], ...data };
+        } else {
+          const nextId = db.plans.reduce((m, r) => Math.max(m, r.id), 0) + 1;
+          db.plans.unshift({ id: nextId, created: TECH_TODAY, actualDate: data.actualDate || "", remark: data.remark || "", wbsId: data.wbsId, ...data });
+        }
+        currentCategoryId = data.categoryId;
+        closeFormModal();
+        if (currentPlanId) renderPlanDetail();
+        else { renderTechTree(); renderTechTable(); }
+        return;
+      }
+
+      if (modalType === "drawing") {
+        if (editingId) {
+          const idx = db.drawings.findIndex(r => r.id === editingId);
+          if (idx > -1) db.drawings[idx] = { ...db.drawings[idx], ...data, approval: db.drawings[idx].approval || "-" };
+        } else {
+          const nextId = db.drawings.reduce((m, r) => Math.max(m, r.id), 0) + 1;
+          db.drawings.unshift({ id: nextId, planId: null, source: "图纸管理", approval: "-", created: data.completeDate || TECH_TODAY, ...data });
+        }
+        currentCategoryId = data.categoryId;
+        closeFormModal();
+        renderTechTree();
+        renderTechTable();
+        return;
+      }
+
+      if (modalType === "upload-drawing") {
+        const plan = db.plans.find(p => p.id === currentPlanId);
+        if (!plan) return;
+        const nextId = db.drawings.reduce((m, r) => Math.max(m, r.id), 0) + 1;
+        db.drawings.unshift({
+          id: nextId,
+          categoryId: plan.categoryId,
+          name: data.name,
+          owner: data.owner,
+          completeDate: data.completeDate,
+          file: data.file.endsWith(".pdf") ? data.file : data.file + ".pdf",
+          approval: "-",
+          planId: plan.id,
+          source: "计划上传",
+          created: data.completeDate || TECH_TODAY
+        });
+        refreshPlanCompletion(plan.id);
+        closeFormModal();
+        renderPlanDetail();
+        return;
+      }
+
+      if (modalType === "link-existing") {
+        const drawingId = Number(data.drawingId);
+        const d = db.drawings.find(x => x.id === drawingId);
+        if (d && currentPlanId) {
+          d.planId = currentPlanId;
+          d.source = "图纸关联";
+          refreshPlanCompletion(currentPlanId);
+        }
+        closeFormModal();
+        renderPlanDetail();
+        return;
+      }
+
+      if (currentMenu === "check") {
+        data.issues = Number(data.issues || 0);
+        data.status = data.issues === 0 ? "正常（无需整改）" : "待整改";
+      }
+      if (currentMenu === "news" && !editingId) data.cover = "党建动态";
+      if (currentMenu === "edu" && !editingId) data.thumbKind = "meeting";
+
+      const nowStr = "2026-12-07 14:26:00";
+      if (editingId) {
+        const idx = db[currentMenu].findIndex(r => r.id === editingId);
+        if (idx > -1) db[currentMenu][idx] = { ...db[currentMenu][idx], ...data };
+      } else {
+        const nextId = db[currentMenu].reduce((m, r) => Math.max(m, r.id), 0) + 1;
+        db[currentMenu].unshift({ id: nextId, created: nowStr, ...data });
+      }
+      closeFormModal();
+      renderTable();
+    }
+
+    // ==================== 云协同 · 技术管理（图纸管理 / 图纸计划） ====================
+    function switchAppModule(mod) {
+      currentAppModule = mod;
+      const isParty = mod === "party";
+      document.getElementById("party-body").classList.toggle("hidden", !isParty);
+      document.getElementById("tech-body").classList.toggle("hidden", isParty);
+
+      const partyBtn = document.getElementById("topnav-party");
+      const officeBtn = document.getElementById("topnav-office");
+      if (isParty) {
+        partyBtn.className = "px-3.5 py-1.5 rounded bg-white text-[#C81D25] font-bold shadow-sm flex items-center gap-1.5 cursor-pointer";
+        officeBtn.className = "px-3 py-1.5 rounded text-white/90 hover:bg-white/10 cursor-pointer flex items-center gap-1.5";
+      } else {
+        officeBtn.className = "px-3.5 py-1.5 rounded bg-white text-[#C81D25] font-bold shadow-sm flex items-center gap-1.5 cursor-pointer";
+        partyBtn.className = "px-3 py-1.5 rounded text-white/90 hover:bg-white/10 cursor-pointer flex items-center gap-1.5";
+        selectTechMenu(currentTechMenu || "plans");
+      }
+    }
+
+    function selectTechMenu(menu) {
+      currentTechMenu = menu;
+      techPage = 1;
+      currentPlanId = null;
+      ["drawings", "plans"].forEach(m => {
+        const el = document.getElementById("nav-" + m);
+        if (!el) return;
+        el.className = m === menu
+          ? "tech-nav-item whitespace-nowrap text-left px-6 py-3 transition-colors cursor-pointer bg-[#E6F4FF] text-[#1677FF] font-medium md:border-r-[3px] md:border-[#1677FF]"
+          : "tech-nav-item whitespace-nowrap text-left px-6 py-3 transition-colors cursor-pointer text-[#606266] hover:bg-[#F5F7FA]";
+      });
+      document.getElementById("tech-list-view").classList.remove("hidden");
+      document.getElementById("tech-detail-view").classList.add("hidden");
+      document.getElementById("tech-tree-title").textContent = "图纸目录";
+      renderTechTree();
+      renderTechFilters();
+      renderTechTable();
+    }
+
+    function renderTechTree() {
+      // 图纸管理 / 图纸计划共用 db.categories
+      const roots = db.categories.filter(c => !c.parentId);
+      const html = roots.map(root => {
+        const children = db.categories.filter(c => c.parentId === root.id);
+        const childHtml = children.map(ch => {
+          const on = currentCategoryId === ch.id;
+          return `<button type="button" onclick="selectCategory('${ch.id}')" class="w-full text-left px-2 py-1.5 rounded pl-5 ${on ? 'bg-[#E6F4FF] text-[#1677FF] font-medium' : 'text-[#606266] hover:bg-[#F5F7FA]'}">${ch.name}</button>`;
+        }).join("");
+        return `<div class="px-2 py-1.5 font-semibold text-[#303133]">${root.name}</div>${childHtml}`;
+      }).join("");
+      document.getElementById("tech-tree").innerHTML = html;
+    }
+
+    function selectCategory(id) {
+      currentCategoryId = id;
+      techPage = 1;
+      renderTechTree();
+      renderTechTable();
+    }
+
+    function categoryName(id) {
+      return db.categories.find(c => c.id === id)?.name || "-";
+    }
+
+    function wbsName(id) {
+      return db.projectWbs.find(n => n.id === id)?.name || "-";
+    }
+
+    function wbsPath(id) {
+      const node = db.projectWbs.find(n => n.id === id);
+      if (!node) return "-";
+      const parts = [node.name.replace(/^[★△]\s*/, "")];
+      let cur = node;
+      while (cur.parentId) {
+        cur = db.projectWbs.find(n => n.id === cur.parentId);
+        if (!cur) break;
+        parts.unshift(cur.name.replace(/^[★△]\s*/, ""));
+      }
+      return parts.join(" / ");
+    }
+
+    function wbsSelectOptions(selectedId) {
+      return db.projectWbs.map(n => {
+        const indent = "&nbsp;".repeat(Math.max(0, n.level) * 2);
+        const label = `${indent}${n.name}`;
+        const selected = selectedId === n.id ? "selected" : "";
+        const disabled = n.level === 0 ? "disabled" : "";
+        return `<option value="${n.id}" ${selected} ${disabled}>${label}</option>`;
+      }).join("");
+    }
+
+    function planLinkedDrawings(planId) {
+      return db.drawings.filter(d => d.planId === planId);
+    }
+
+    function planStatusInfo(plan) {
+      const linked = planLinkedDrawings(plan.id).length;
+      let status = "未开始";
+      if (linked >= plan.plannedCount && plan.plannedCount > 0) status = "已完成";
+      else if (linked > 0) status = "进行中";
+      const overdue = status !== "已完成" && plan.planDate && TECH_TODAY > plan.planDate;
+      return { status, overdue, linked };
+    }
+
+    function statusTag(status) {
+      if (status === "已完成") return `<span class="px-2 py-0.5 rounded border bg-[#F6FFED] text-[#389E0D] border-[#B7EB8F]">已完成</span>`;
+      if (status === "进行中") return `<span class="px-2 py-0.5 rounded border bg-[#E6F4FF] text-[#1677FF] border-[#91CAFF]">进行中</span>`;
+      return `<span class="px-2 py-0.5 rounded border bg-[#F5F7FA] text-[#606266] border-[#E5E7EB]">未开始</span>`;
+    }
+
+    function renderTechFilters() {
+      const bar = document.getElementById("tech-filter-bar");
+      const actions = document.getElementById("tech-action-bar");
+      if (currentTechMenu === "plans") {
+        bar.innerHTML = `
+          <span class="text-[#606266]">计划名称</span>
+          <input id="tf-kw" type="text" placeholder="请输入" class="h-8 w-40 px-2.5 rounded border border-[#DCDFE6] focus:outline-none focus:border-[#1677FF]" />
+          <span class="text-[#606266]">状态</span>
+          <select id="tf-status" class="h-8 px-2 rounded border border-[#DCDFE6] bg-white">
+            <option value="">全部</option><option value="未开始">未开始</option><option value="进行中">进行中</option><option value="已完成">已完成</option>
+          </select>
+          <span class="text-[#606266]">逾期</span>
+          <select id="tf-overdue" class="h-8 px-2 rounded border border-[#DCDFE6] bg-white">
+            <option value="">全部</option><option value="1">仅逾期</option>
+          </select>
+          <button type="button" onclick="techPage=1;renderTechTable()" class="px-3.5 h-8 rounded bg-[#1677FF] hover:bg-[#0958D9] text-white font-medium cursor-pointer">搜索</button>
+        `;
+        actions.innerHTML = `
+          <button type="button" onclick="openPlanFormModal()" class="px-3.5 h-8 rounded bg-[#1677FF] hover:bg-[#0958D9] text-white text-xs font-medium cursor-pointer">新增</button>
+          <button type="button" onclick="batchDeletePlans()" class="px-3.5 h-8 rounded border border-[#FF4D4F] text-[#FF4D4F] bg-white hover:bg-[#FFF1F0] text-xs cursor-pointer">删除</button>
+        `;
+      } else {
+        bar.innerHTML = `
+          <span class="text-[#606266]">图纸名称</span>
+          <input id="tf-kw" type="text" placeholder="请输入" class="h-8 w-44 px-2.5 rounded border border-[#DCDFE6] focus:outline-none focus:border-[#1677FF]" />
+          <button type="button" onclick="techPage=1;renderTechTable()" class="px-3.5 h-8 rounded bg-[#1677FF] hover:bg-[#0958D9] text-white font-medium cursor-pointer">搜索</button>
+        `;
+        actions.innerHTML = `
+          <button type="button" onclick="openDrawingFormModal()" class="px-3.5 h-8 rounded bg-[#1677FF] hover:bg-[#0958D9] text-white text-xs font-medium cursor-pointer">新增</button>
+          <button type="button" onclick="batchDeleteDrawings()" class="px-3.5 h-8 rounded border border-[#FF4D4F] text-[#FF4D4F] bg-white hover:bg-[#FFF1F0] text-xs cursor-pointer">删除</button>
+        `;
+      }
+    }
+
+    function getFilteredTechRows() {
+      const kw = (document.getElementById("tf-kw")?.value || "").trim().toLowerCase();
+      if (currentTechMenu === "plans") {
+        const st = document.getElementById("tf-status")?.value || "";
+        const od = document.getElementById("tf-overdue")?.value || "";
+        return db.plans.filter(p => {
+          if (p.categoryId !== currentCategoryId) return false;
+          if (kw && !p.name.toLowerCase().includes(kw)) return false;
+          const info = planStatusInfo(p);
+          if (st && info.status !== st) return false;
+          if (od === "1" && !info.overdue) return false;
+          return true;
+        });
+      }
+      return db.drawings.filter(d => d.categoryId === currentCategoryId && (!kw || d.name.toLowerCase().includes(kw)));
+    }
+
+    function renderTechTable() {
+      const thead = document.getElementById("tech-table-head");
+      const tbody = document.getElementById("tech-table-body");
+      const allRows = getFilteredTechRows();
+      const totalPages = Math.max(1, Math.ceil(allRows.length / pageSize));
+      if (techPage > totalPages) techPage = totalPages;
+      const start = (techPage - 1) * pageSize;
+      const rows = allRows.slice(start, start + pageSize);
+
+      if (currentTechMenu === "plans") {
+        thead.innerHTML = `<tr>
+          <th class="py-2.5 px-2 w-10"><input type="checkbox" id="tech-check-all" onclick="toggleTechCheckAll(this.checked)" /></th>
+          <th class="py-2.5 px-2 w-12">序号</th>
+          <th class="py-2.5 px-2 text-left">计划名称</th>
+          <th class="py-2.5 px-2 w-20">负责人</th>
+          <th class="py-2.5 px-2 w-28">计划完成日</th>
+          <th class="py-2.5 px-2 w-28">实际完成日</th>
+          <th class="py-2.5 px-2 w-28">图纸进度</th>
+          <th class="py-2.5 px-2 w-36">状态</th>
+          <th class="py-2.5 px-2 w-36">操作</th>
+        </tr>`;
+        tbody.innerHTML = rows.map((p, i) => {
+          const info = planStatusInfo(p);
+          const pct = Math.min(100, Math.round((info.linked / Math.max(p.plannedCount, 1)) * 100));
+          return `<tr class="hover:bg-[#F5F7FA]">
+            <td class="py-2.5 px-2"><input type="checkbox" class="tech-row-check" value="${p.id}" /></td>
+            <td class="py-2.5 px-2">${start + i + 1}</td>
+            <td class="py-2.5 px-2 text-left font-medium">${p.name}</td>
+            <td class="py-2.5 px-2">${p.owner}</td>
+            <td class="py-2.5 px-2 tabular-nums">${p.planDate || "-"}</td>
+            <td class="py-2.5 px-2 tabular-nums">${p.actualDate || "-"}</td>
+            <td class="py-2.5 px-2">
+              <div class="flex items-center justify-center gap-1.5">
+                <span class="inline-block w-14 h-1.5 rounded bg-[#E5E7EB] overflow-hidden"><span class="block h-full bg-[#1677FF]" style="width:${pct}%"></span></span>
+                <span class="tabular-nums">${info.linked}/${p.plannedCount}</span>
+              </div>
+            </td>
+            <td class="py-2.5 px-2 whitespace-nowrap">${statusTag(info.status)}${info.overdue ? ' <span class="px-1.5 py-0.5 rounded border bg-[#FFF1F0] text-[#CF1322] border-[#FFA39E]">逾期</span>' : ""}</td>
+            <td class="py-2.5 px-2 whitespace-nowrap">
+              <button type="button" onclick="openPlanDetail(${p.id})" class="text-[#1677FF] hover:underline mr-2 cursor-pointer">详情</button>
+              <button type="button" onclick="openPlanFormModal(${p.id})" class="text-[#1677FF] hover:underline mr-2 cursor-pointer">编辑</button>
+              <button type="button" onclick="deletePlan(${p.id})" class="text-[#FF4D4F] hover:underline cursor-pointer">删除</button>
+            </td>
+          </tr>`;
+        }).join("");
+        document.getElementById("tech-sync-hint").textContent = "联动说明：计划内上传图纸将同步至「图纸管理」；图纸管理可反向关联计划";
+      } else {
+        thead.innerHTML = `<tr>
+          <th class="py-2.5 px-2 w-10"><input type="checkbox" id="tech-check-all" onclick="toggleTechCheckAll(this.checked)" /></th>
+          <th class="py-2.5 px-2 w-12">序号</th>
+          <th class="py-2.5 px-2 text-left">图纸名称</th>
+          <th class="py-2.5 px-2 w-24">负责人</th>
+          <th class="py-2.5 px-2 w-28">完成时间</th>
+          <th class="py-2.5 px-2 w-40">关联计划</th>
+          <th class="py-2.5 px-2 w-32">图纸成果</th>
+          <th class="py-2.5 px-2 w-28">审批文件</th>
+          <th class="py-2.5 px-2 w-44">操作</th>
+        </tr>`;
+        tbody.innerHTML = rows.map((d, i) => {
+          const plan = d.planId ? db.plans.find(p => p.id === d.planId) : null;
+          return `<tr class="hover:bg-[#F5F7FA]">
+            <td class="py-2.5 px-2"><input type="checkbox" class="tech-row-check" value="${d.id}" /></td>
+            <td class="py-2.5 px-2">${start + i + 1}</td>
+            <td class="py-2.5 px-2 text-left font-medium">${d.name}</td>
+            <td class="py-2.5 px-2">${d.owner}</td>
+            <td class="py-2.5 px-2 tabular-nums">${d.completeDate || "-"}</td>
+            <td class="py-2.5 px-2">${plan ? `<button type="button" onclick="openPlanDetail(${plan.id})" class="text-[#1677FF] hover:underline cursor-pointer">${plan.name}</button>` : "-"}</td>
+            <td class="py-2.5 px-2"><button type="button" onclick="alert('预览：'+ '${d.file}')" class="text-[#1677FF] hover:underline cursor-pointer">${d.file}</button></td>
+            <td class="py-2.5 px-2">${d.approval && d.approval !== "-" ? `<span class="text-[#1677FF]">${d.approval}</span>` : "-"}</td>
+            <td class="py-2.5 px-2 whitespace-nowrap">
+              <button type="button" onclick="openDrawingFormModal(${d.id})" class="text-[#1677FF] hover:underline mr-2 cursor-pointer">编辑</button>
+              <button type="button" onclick="openLinkPlanModal(${d.id})" class="text-[#1677FF] hover:underline mr-2 cursor-pointer">关联计划</button>
+              <button type="button" onclick="deleteDrawing(${d.id})" class="text-[#FF4D4F] hover:underline cursor-pointer">删除</button>
+            </td>
+          </tr>`;
+        }).join("");
+        document.getElementById("tech-sync-hint").textContent = "联动说明：可通过「关联计划」挂接到图纸计划；计划详情可查看下载";
+      }
+
+      if (rows.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="9" class="py-8 text-[#909399]">暂无符合条件的数据</td></tr>`;
+      }
+
+      const pagesHtml = Array.from({ length: totalPages }, (_, idx) => {
+        const p = idx + 1;
+        const active = p === techPage;
+        return `<button type="button" onclick="techPage=${p};renderTechTable()" class="w-7 h-7 rounded border ${active ? "border-[#1677FF] text-[#1677FF] font-semibold" : "border-[#DCDFE6] text-[#606266] hover:border-[#1677FF]"} flex items-center justify-center cursor-pointer">${p}</button>`;
+      }).join("");
+      document.getElementById("tech-pagination-bar").innerHTML = `
+        <span>共 ${allRows.length} 条</span>
+        <button type="button" onclick="if(techPage>1){techPage--;renderTechTable()}" class="w-7 h-7 rounded border border-[#DCDFE6] flex items-center justify-center cursor-pointer">&lt;</button>
+        ${pagesHtml}
+        <button type="button" onclick="if(techPage<${totalPages}){techPage++;renderTechTable()}" class="w-7 h-7 rounded border border-[#DCDFE6] flex items-center justify-center cursor-pointer">&gt;</button>
+        <div class="px-2.5 h-7 rounded border border-[#DCDFE6] flex items-center text-[#606266]">20 条/页</div>
+      `;
+    }
+
+    function toggleTechCheckAll(checked) {
+      document.querySelectorAll(".tech-row-check").forEach(el => { el.checked = checked; });
+    }
+
+    function selectedTechIds() {
+      return Array.from(document.querySelectorAll(".tech-row-check:checked")).map(el => Number(el.value));
+    }
+
+    function openPlanDetail(id) {
+      currentPlanId = id;
+      const plan = db.plans.find(p => p.id === id);
+      if (!plan) return;
+      if (currentAppModule !== "office") switchAppModule("office");
+      if (currentTechMenu !== "plans") {
+        currentTechMenu = "plans";
+        ["drawings", "plans"].forEach(m => {
+          const el = document.getElementById("nav-" + m);
+          if (!el) return;
+          el.className = m === "plans"
+            ? "tech-nav-item whitespace-nowrap text-left px-6 py-3 transition-colors cursor-pointer bg-[#E6F4FF] text-[#1677FF] font-medium md:border-r-[3px] md:border-[#1677FF]"
+            : "tech-nav-item whitespace-nowrap text-left px-6 py-3 transition-colors cursor-pointer text-[#606266] hover:bg-[#F5F7FA]";
+        });
+      }
+      currentCategoryId = plan.categoryId;
+      document.getElementById("tech-list-view").classList.add("hidden");
+      document.getElementById("tech-detail-view").classList.remove("hidden");
+      renderPlanDetail();
+    }
+
+    function closePlanDetail() {
+      currentPlanId = null;
+      document.getElementById("tech-detail-view").classList.add("hidden");
+      document.getElementById("tech-list-view").classList.remove("hidden");
+      renderTechTree();
+      renderTechFilters();
+      renderTechTable();
+    }
+
+    function dayDiff(from, to) {
+      const a = new Date(from);
+      const b = new Date(to);
+      return Math.max(0, Math.round((b - a) / 86400000));
+    }
+
+    function renderPlanDetail() {
+      const plan = db.plans.find(p => p.id === currentPlanId);
+      if (!plan) return;
+      const info = planStatusInfo(plan);
+      const parent = db.categories.find(c => c.id === plan.categoryId);
+      const root = parent ? db.categories.find(c => c.id === parent.parentId) : null;
+      document.getElementById("plan-detail-title").textContent = plan.name;
+      document.getElementById("plan-detail-status").innerHTML = `${statusTag(info.status)}${info.overdue ? ' <span class="px-1.5 py-0.5 rounded border bg-[#FFF1F0] text-[#CF1322] border-[#FFA39E]">逾期</span>' : ""}`;
+      document.getElementById("plan-detail-meta").innerHTML = `
+        <div><div class="text-[#909399] mb-1">所属分类</div><div class="text-[#303133]">${root ? root.name + " / " : ""}${categoryName(plan.categoryId)}</div></div>
+        <div><div class="text-[#909399] mb-1">关联项目划分</div><div class="text-[#303133]">${plan.wbsId ? wbsPath(plan.wbsId) : "-"}</div></div>
+        <div><div class="text-[#909399] mb-1">负责人</div><div class="text-[#303133]">${plan.owner}</div></div>
+        <div><div class="text-[#909399] mb-1">计划出图数</div><div class="text-[#303133]">${plan.plannedCount}</div></div>
+        <div><div class="text-[#909399] mb-1">计划完成日</div><div class="text-[#303133] tabular-nums">${plan.planDate || "-"}</div></div>
+        <div><div class="text-[#909399] mb-1">实际完成日</div><div class="text-[#303133] tabular-nums">${plan.actualDate || "-"}</div></div>
+        <div class="sm:col-span-2 lg:col-span-3"><div class="text-[#909399] mb-1">备注</div><div class="text-[#303133]">${plan.remark || "-"}</div></div>
+      `;
+      const overdueDays = info.overdue ? dayDiff(plan.planDate, TECH_TODAY) : 0;
+      const rate = Math.min(100, Math.round((info.linked / Math.max(plan.plannedCount, 1)) * 100));
+      document.getElementById("plan-detail-kpi").innerHTML = `
+        <div class="rounded border border-dashed border-[#DCDFE6] p-3 bg-[#FAFAFA]"><div class="text-[#909399]">计划完成日</div><div class="mt-1 text-base font-semibold tabular-nums">${plan.planDate || "-"}</div></div>
+        <div class="rounded border border-dashed border-[#DCDFE6] p-3 bg-[#FAFAFA]"><div class="text-[#909399]">图纸进度</div><div class="mt-1 text-base font-semibold tabular-nums">${info.linked} / ${plan.plannedCount}</div></div>
+        <div class="rounded border border-dashed border-[#DCDFE6] p-3 bg-[#FAFAFA]"><div class="text-[#909399]">逾期天数</div><div class="mt-1 text-base font-semibold tabular-nums ${info.overdue ? "text-[#CF1322]" : ""}">${info.overdue ? overdueDays + " 天" : "-"}</div></div>
+        <div class="rounded border border-dashed border-[#DCDFE6] p-3 bg-[#FAFAFA]"><div class="text-[#909399]">齐套率</div><div class="mt-1 text-base font-semibold tabular-nums">${rate}%</div></div>
+      `;
+      const linked = planLinkedDrawings(plan.id);
+      document.getElementById("plan-detail-drawings").innerHTML = linked.length ? linked.map((d, i) => `
+        <tr class="hover:bg-[#F5F7FA]">
+          <td class="py-2.5 px-3">${i + 1}</td>
+          <td class="py-2.5 px-3 text-left">${d.name}.pdf</td>
+          <td class="py-2.5 px-3">${d.source || "-"}</td>
+          <td class="py-2.5 px-3">${d.owner}</td>
+          <td class="py-2.5 px-3 tabular-nums">${d.created || d.completeDate || "-"}</td>
+          <td class="py-2.5 px-3 whitespace-nowrap">
+            <button type="button" onclick="alert('查看：'+ '${d.file}')" class="text-[#1677FF] hover:underline mr-2 cursor-pointer">查看</button>
+            <button type="button" onclick="alert('下载：'+ '${d.file}')" class="text-[#1677FF] hover:underline mr-2 cursor-pointer">下载</button>
+            <button type="button" onclick="unlinkDrawingFromPlan(${d.id})" class="text-[#FF4D4F] hover:underline cursor-pointer">解除</button>
+          </td>
+        </tr>`).join("") : `<tr><td colspan="6" class="py-8 text-[#909399]">暂无挂接图纸，可通过「上传图纸」或「关联已有图纸」添加</td></tr>`;
+    }
+
+    function openPlanFormModal(id = null) {
+      modalType = "plan";
+      editingId = id;
+      const item = id ? db.plans.find(p => p.id === id) : null;
+      document.getElementById("modal-title").textContent = (id ? "编辑" : "新增") + "图纸计划";
+      const inputCls = "w-full h-8 px-2.5 rounded border border-[#DCDFE6] bg-white text-[#303133]";
+      const areaCls = "w-full p-2 rounded border border-[#DCDFE6] bg-white text-[#303133]";
+      const leaves = db.categories.filter(c => c.parentId);
+      const defaultWbs = item?.wbsId || "wbs-dam-2";
+      document.getElementById("modal-fields").innerHTML = `
+        <div><label class="block mb-1 font-medium">计划名称</label><input name="name" required value="${item?.name || ""}" class="${inputCls}" /></div>
+        <div><label class="block mb-1 font-medium">所属分类<span class="ml-1 font-normal text-[#909399]">（与图纸管理共用目录）</span></label>
+          <select name="categoryId" class="${inputCls}">${leaves.map(c => `<option value="${c.id}" ${((item?.categoryId || currentCategoryId) === c.id) ? "selected" : ""}>${c.name}</option>`).join("")}</select></div>
+        <div><label class="block mb-1 font-medium">关联项目划分<span class="ml-1 font-normal text-[#909399]">（质量管理 · 项目划分树）</span></label>
+          <select name="wbsId" required class="${inputCls}">${wbsSelectOptions(defaultWbs)}</select></div>
+        <div class="grid grid-cols-2 gap-3">
+          <div><label class="block mb-1 font-medium">负责人</label><input name="owner" required value="${item?.owner || ""}" class="${inputCls}" /></div>
+          <div><label class="block mb-1 font-medium">计划出图数</label><input name="plannedCount" type="number" min="1" required value="${item?.plannedCount || 1}" class="${inputCls}" /></div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div><label class="block mb-1 font-medium">计划完成日</label><input name="planDate" type="date" required value="${item?.planDate || ""}" class="${inputCls}" /></div>
+          <div><label class="block mb-1 font-medium">实际完成日</label><input name="actualDate" type="date" value="${item?.actualDate || ""}" class="${inputCls}" /></div>
+        </div>
+        <div><label class="block mb-1 font-medium">备注</label><textarea name="remark" rows="2" class="${areaCls}">${item?.remark || ""}</textarea></div>
+      `;
+      document.getElementById("form-modal").classList.remove("hidden");
+    }
+
+    function openDrawingFormModal(id = null) {
+      modalType = "drawing";
+      editingId = id;
+      const item = id ? db.drawings.find(d => d.id === id) : null;
+      document.getElementById("modal-title").textContent = (id ? "编辑" : "新增") + "图纸";
+      const inputCls = "w-full h-8 px-2.5 rounded border border-[#DCDFE6] bg-white text-[#303133]";
+      const leaves = db.categories.filter(c => c.parentId);
+      document.getElementById("modal-fields").innerHTML = `
+        <div><label class="block mb-1 font-medium">图纸名称</label><input name="name" required value="${item?.name || ""}" class="${inputCls}" /></div>
+        <div><label class="block mb-1 font-medium">所属分类</label>
+          <select name="categoryId" class="${inputCls}">${leaves.map(c => `<option value="${c.id}" ${((item?.categoryId || currentCategoryId) === c.id) ? "selected" : ""}>${c.name}</option>`).join("")}</select></div>
+        <div class="grid grid-cols-2 gap-3">
+          <div><label class="block mb-1 font-medium">负责人</label><input name="owner" required value="${item?.owner || "超级管理员"}" class="${inputCls}" /></div>
+          <div><label class="block mb-1 font-medium">完成时间</label><input name="completeDate" type="date" required value="${item?.completeDate || TECH_TODAY}" class="${inputCls}" /></div>
+        </div>
+        <div><label class="block mb-1 font-medium">图纸成果文件名</label><input name="file" required value="${item?.file || ""}" placeholder="例如：XXX.pdf" class="${inputCls}" /></div>
+      `;
+      document.getElementById("form-modal").classList.remove("hidden");
+    }
+
+    function openUploadDrawingModal() {
+      if (!currentPlanId) return;
+      modalType = "upload-drawing";
+      editingId = null;
+      const plan = db.plans.find(p => p.id === currentPlanId);
+      document.getElementById("modal-title").textContent = "上传图纸（同步至图纸管理）";
+      const inputCls = "w-full h-8 px-2.5 rounded border border-[#DCDFE6] bg-white text-[#303133]";
+      document.getElementById("modal-fields").innerHTML = `
+        <p class="text-[#909399]">将挂接到计划「${plan?.name || ""}」，并同步写入图纸管理对应分类。</p>
+        <div><label class="block mb-1 font-medium">图纸名称</label><input name="name" required class="${inputCls}" /></div>
+        <div class="grid grid-cols-2 gap-3">
+          <div><label class="block mb-1 font-medium">负责人</label><input name="owner" required value="${plan?.owner || ""}" class="${inputCls}" /></div>
+          <div><label class="block mb-1 font-medium">完成/上传日期</label><input name="completeDate" type="date" required value="${TECH_TODAY}" class="${inputCls}" /></div>
+        </div>
+        <div><label class="block mb-1 font-medium">图纸成果文件名</label><input name="file" required placeholder="例如：SK1209S-xxx.pdf" class="${inputCls}" /></div>
+      `;
+      document.getElementById("form-modal").classList.remove("hidden");
+    }
+
+    function openLinkExistingDrawingModal() {
+      if (!currentPlanId) return;
+      const plan = db.plans.find(p => p.id === currentPlanId);
+      const candidates = db.drawings.filter(d => d.categoryId === plan.categoryId && !d.planId);
+      modalType = "link-existing";
+      editingId = null;
+      document.getElementById("modal-title").textContent = "关联已有图纸";
+      const inputCls = "w-full h-8 px-2.5 rounded border border-[#DCDFE6] bg-white text-[#303133]";
+      if (!candidates.length) {
+        document.getElementById("modal-fields").innerHTML = `<p class="text-[#909399]">同分类下暂无未关联计划的图纸。</p>`;
+      } else {
+        document.getElementById("modal-fields").innerHTML = `
+          <div><label class="block mb-1 font-medium">选择图纸</label>
+            <select name="drawingId" class="${inputCls}">${candidates.map(d => `<option value="${d.id}">${d.name}</option>`).join("")}</select></div>
+        `;
+      }
+      document.getElementById("form-modal").classList.remove("hidden");
+    }
+
+    function deletePlan(id) {
+      const linked = planLinkedDrawings(id);
+      if (linked.length && !confirm(`该计划下挂接 ${linked.length} 张图纸，删除将仅解除关联并删除计划，是否继续？`)) return;
+      linked.forEach(d => { d.planId = null; });
+      db.plans = db.plans.filter(p => p.id !== id);
+      if (currentPlanId === id) closePlanDetail();
+      else renderTechTable();
+    }
+
+    function batchDeletePlans() {
+      const ids = selectedTechIds();
+      if (!ids.length) { alert("请先勾选要删除的计划"); return; }
+      if (!confirm(`确认删除选中的 ${ids.length} 条计划？`)) return;
+      ids.forEach(id => {
+        planLinkedDrawings(id).forEach(d => { d.planId = null; });
+        db.plans = db.plans.filter(p => p.id !== id);
+      });
+      renderTechTable();
+    }
+
+    function deleteDrawing(id) {
+      if (!confirm("确认删除该图纸？若已关联计划，将同步从计划成果中移除。")) return;
+      db.drawings = db.drawings.filter(d => d.id !== id);
+      if (currentPlanId) renderPlanDetail();
+      renderTechTable();
+    }
+
+    function batchDeleteDrawings() {
+      const ids = selectedTechIds();
+      if (!ids.length) { alert("请先勾选要删除的图纸"); return; }
+      if (!confirm(`确认删除选中的 ${ids.length} 条图纸？`)) return;
+      db.drawings = db.drawings.filter(d => !ids.includes(d.id));
+      renderTechTable();
+    }
+
+    function unlinkDrawingFromPlan(drawingId) {
+      const d = db.drawings.find(x => x.id === drawingId);
+      if (!d) return;
+      d.planId = null;
+      refreshPlanCompletion(currentPlanId);
+      renderPlanDetail();
+    }
+
+    function refreshPlanCompletion(planId) {
+      const plan = db.plans.find(p => p.id === planId);
+      if (!plan) return;
+      const info = planStatusInfo(plan);
+      if (info.status === "已完成") {
+        if (!plan.actualDate) plan.actualDate = TECH_TODAY;
+      } else {
+        plan.actualDate = "";
+      }
+    }
+
+    function openLinkPlanModal(drawingId) {
+      linkingDrawingId = drawingId;
+      const d = db.drawings.find(x => x.id === drawingId);
+      if (!d) return;
+      document.getElementById("link-plan-drawing-name").textContent = "图纸：" + d.name;
+      const plans = db.plans.filter(p => p.categoryId === d.categoryId);
+      const sel = document.getElementById("link-plan-select");
+      sel.innerHTML = plans.length
+        ? plans.map(p => {
+            const info = planStatusInfo(p);
+            return `<option value="${p.id}" ${d.planId === p.id ? "selected" : ""}>${p.name}（${info.status}）</option>`;
+          }).join("")
+        : `<option value="">同分类暂无计划</option>`;
+      document.getElementById("link-plan-modal").classList.remove("hidden");
+    }
+
+    function closeLinkPlanModal() {
+      document.getElementById("link-plan-modal").classList.add("hidden");
+      linkingDrawingId = null;
+    }
+
+    function confirmLinkPlan() {
+      const planId = Number(document.getElementById("link-plan-select").value);
+      const d = db.drawings.find(x => x.id === linkingDrawingId);
+      if (!d || !planId) { alert("请选择有效计划"); return; }
+      d.planId = planId;
+      d.source = d.source === "计划上传" ? d.source : "图纸关联";
+      refreshPlanCompletion(planId);
+      closeLinkPlanModal();
+      renderTechTable();
+    }
+
+    // ==================== 第一版大屏与后台对齐同步 ====================
+    function switchMode(mode) {
+      const isAdmin = mode === "admin";
+      document.getElementById("mode-admin").classList.toggle("hidden", !isAdmin);
+      document.getElementById("mode-bigscreen").classList.toggle("hidden", isAdmin);
+      if (!isAdmin) syncBigScreen();
+      if (isAdmin && currentAppModule === "party") selectMenu(currentMenu);
+    }
+
+    function switchScreen(tab) {
+      const isClean = tab === "clean";
+      document.getElementById("screen-clean").classList.toggle("hidden", !isClean);
+      document.getElementById("screen-party").classList.toggle("hidden", isClean);
+      document.getElementById("screen-title").textContent = isClean ? "清廉工程大屏" : "智慧党建大屏";
+
+      document.getElementById("tab-clean").className =
+        "px-3.5 py-1 rounded-full text-xs font-semibold transition-all cursor-pointer " + (isClean ? "tab-active" : "tab-idle");
+      document.getElementById("tab-party").className =
+        "px-3.5 py-1 rounded-full text-xs font-semibold transition-all cursor-pointer " + (!isClean ? "tab-active" : "tab-idle");
+    }
+
+    function thumbSvg(kind) {
+      if (kind === "pledge") {
+        return `<svg viewBox="0 0 120 72" class="w-24 h-14 rounded-md shrink-0 border border-[#C8161D]/15" aria-hidden="true">
+          <rect width="120" height="72" fill="#FFF7E8"/><rect x="10" y="10" width="100" height="52" rx="4" fill="#FFFFFF" stroke="#D99B26" stroke-width="1.5"/>
+          <rect x="18" y="18" width="52" height="6" rx="2" fill="#C8161D"/><rect x="18" y="29" width="84" height="4" rx="2" fill="#E5D5C5"/>
+          <rect x="18" y="37" width="70" height="4" rx="2" fill="#E5D5C5"/><circle cx="92" cy="48" r="9" fill="#C8161D" fill-opacity="0.15" stroke="#C8161D" stroke-width="1.5"/>
+          <path d="M88 48l3 3 5-5" fill="none" stroke="#C8161D" stroke-width="1.8"/></svg>`;
+      }
+      if (kind === "case") {
+        return `<svg viewBox="0 0 120 72" class="w-24 h-14 rounded-md shrink-0 border border-[#C8161D]/15" aria-hidden="true">
+          <rect width="120" height="72" fill="#9E0B10"/><rect x="8" y="8" width="104" height="56" rx="4" fill="#B71C1C" stroke="#F5C542" stroke-width="1.2"/>
+          <text x="60" y="34" text-anchor="middle" fill="#FDE68A" font-size="13" font-weight="bold">以案明纪</text>
+          <text x="60" y="52" text-anchor="middle" fill="#FFFFFF" font-size="12">守牢廉洁底线</text></svg>`;
+      }
+      return `<svg viewBox="0 0 120 72" class="w-24 h-14 rounded-md shrink-0 border border-[#C8161D]/15" aria-hidden="true">
+        <rect width="120" height="72" fill="#FFF1EE"/><rect x="0" y="0" width="120" height="22" fill="#C8161D"/>
+        <text x="60" y="15" text-anchor="middle" fill="#FDE68A" font-size="12" font-weight="bold">警示教育</text>
+        <rect x="14" y="29" width="92" height="33" rx="3" fill="#FFFFFF" stroke="#E5B8B8"/>
+        <circle cx="35" cy="42" r="6" fill="#C8161D" opacity="0.85"/><circle cx="60" cy="42" r="6" fill="#D99B26" opacity="0.85"/><circle cx="85" cy="42" r="6" fill="#C8161D" opacity="0.85"/>
+        <rect x="24" y="52" width="72" height="5" rx="2" fill="#F3D6B6"/></svg>`;
+    }
+
+    function syncBigScreen() {
+      // 1. 风险总数 & 督查KPI
+      const totalRisk = db.risk.length;
+      const high = db.risk.filter(r => r.level === "高风险").length;
+      const mid = db.risk.filter(r => r.level === "中风险").length;
+      const low = db.risk.filter(r => r.level === "低风险").length;
+      const checkCount = db.check.length;
+      const pending = db.check.reduce((s, c) => s + Number(c.issues || 0), 0);
+      const closedRate = checkCount === 0 ? 100 : Math.round(((checkCount - Math.min(checkCount, pending)) / checkCount) * 100);
+
+      document.getElementById("bs-kpi-risk").innerHTML = `${totalRisk} <span class="text-xs font-normal text-[#6B5353]">项</span>`;
+      document.getElementById("bs-kpi-check").innerHTML = `${pending} <span class="text-xs font-normal text-[#4B6353]">项 (已查${checkCount}次)</span>`;
+      document.getElementById("bs-stat-checks").innerHTML = `${checkCount} <span class="text-xs font-normal">次</span>`;
+      document.getElementById("bs-stat-pending").innerHTML = `${pending} <span class="text-xs font-normal">项</span>`;
+      document.getElementById("bs-stat-rate").textContent = `${closedRate}%`;
+
+      // 2. 环形图与图例（周长 2*pi*38 = 238.76）
+      const C = 238.76;
+      const denom = totalRisk || 1;
+      const lowArc = (low / denom) * C;
+      const midArc = (mid / denom) * C;
+      const highArc = (high / denom) * C;
+      document.getElementById("bs-donut-svg").innerHTML = `
+        <circle cx="50" cy="50" r="38" fill="none" stroke="#F4ECEA" stroke-width="12" />
+        <circle cx="50" cy="50" r="38" fill="none" stroke="#16A34A" stroke-width="12" stroke-dasharray="${lowArc.toFixed(1)} ${C}" stroke-dashoffset="0" />
+        <circle cx="50" cy="50" r="38" fill="none" stroke="#D97706" stroke-width="12" stroke-dasharray="${midArc.toFixed(1)} ${C}" stroke-dashoffset="${(-lowArc).toFixed(1)}" />
+        <circle cx="50" cy="50" r="38" fill="none" stroke="#C8161D" stroke-width="12" stroke-dasharray="${highArc.toFixed(1)} ${C}" stroke-dashoffset="${(-(lowArc + midArc)).toFixed(1)}" />
+      `;
+      document.getElementById("bs-donut-total").textContent = totalRisk;
+      document.getElementById("bs-donut-legend").innerHTML = `
+        <div class="flex items-center justify-between"><span class="flex items-center gap-1.5 text-[#2B1212]"><span class="w-2.5 h-2.5 rounded-sm bg-[#C8161D] inline-block"></span>高风险点</span><span class="font-bold tabular-nums text-[#C8161D]">${high} 项</span></div>
+        <div class="flex items-center justify-between"><span class="flex items-center gap-1.5 text-[#2B1212]"><span class="w-2.5 h-2.5 rounded-sm bg-[#D97706] inline-block"></span>中风险点</span><span class="font-bold tabular-nums text-[#B45309]">${mid} 项</span></div>
+        <div class="flex items-center justify-between"><span class="flex items-center gap-1.5 text-[#2B1212]"><span class="w-2.5 h-2.5 rounded-sm bg-[#16A34A] inline-block"></span>低风险点</span><span class="font-bold tabular-nums text-[#15803D]">${low} 项</span></div>
+      `;
+
+      // 3. 五阶段矢量概念图（严格保留第一版 SVG 样式，数字随后台动态更新）
+      const stages = ["招投标", "变更签证", "物资采购", "计量支付", "质量验收"];
+      const xs = [14, 123, 232, 341, 450];
+      const cxs = [62, 171, 280, 389, 498];
+      const nodesSvg = stages.map((st, idx) => {
+        const list = db.risk.filter(r => r.stage === st);
+        const focus = list.some(r => r.status === "重点管控");
+        const x = xs[idx], cx = cxs[idx];
+        const arrow = idx < 4 ? `<path d="M${x + 97} 95 L${x + 107} 95" stroke="#D99B26" stroke-width="2" /><polygon points="${x + 104},91 ${x + 110},95 ${x + 104},99" fill="#D99B26" />` : "";
+        return `
+          <rect x="${x}" y="50" width="96" height="90" rx="8" fill="${focus ? 'url(#focusCardBg)' : 'url(#stageCardBg)'}" stroke="${focus ? '#D99B26' : '#E4B7B2'}" stroke-width="${focus ? '1.8' : '1.5'}" />
+          <circle cx="${cx}" cy="67" r="10" fill="${focus ? '#D97706' : '#C8161D'}" />
+          <text x="${cx}" y="71" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="700">${idx + 1}</text>
+          <text x="${cx}" y="92" text-anchor="middle" fill="#2B1212" font-size="12" font-weight="700">${st}</text>
+          <text x="${cx}" y="109" text-anchor="middle" fill="#6B5353" font-size="12">风险点 ${list.length}项</text>
+          <rect x="${focus ? cx - 36 : cx - 28}" y="116" width="${focus ? 72 : 56}" height="18" rx="9" fill="${focus ? '#FEF3C7' : '#DCFCE7'}" />
+          <text x="${cx}" y="129" text-anchor="middle" fill="${focus ? '#B45309' : '#15803D'}" font-size="12" font-weight="600">${focus ? '重点管控' : '受控'}</text>
+          ${arrow}
+        `;
+      }).join("");
+
+      document.getElementById("bs-concept-svg").innerHTML = `
+        <defs>
+          <linearGradient id="topBarGrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#9E0B10" /><stop offset="50%" stop-color="#C8161D" /><stop offset="100%" stop-color="#9E0B10" /></linearGradient>
+          <linearGradient id="stageCardBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFFFFF" /><stop offset="100%" stop-color="#FFF7F4" /></linearGradient>
+          <linearGradient id="focusCardBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFFDF5" /><stop offset="100%" stop-color="#FFF3D6" /></linearGradient>
+        </defs>
+        <rect x="12" y="8" width="536" height="28" rx="6" fill="url(#topBarGrad)" />
+        <text x="280" y="26" text-anchor="middle" fill="#FDE68A" font-size="12" font-weight="700" letter-spacing="1">★ 全周期纪检监督贯通 · 五大关键建设环节动态受控 ★</text>
+        ${cxs.map(cx => `<line x1="${cx}" y1="36" x2="${cx}" y2="50" stroke="#D99B26" stroke-width="1.5" stroke-dasharray="3 2" />`).join("")}
+        ${nodesSvg}
+        <rect x="14" y="156" width="170" height="36" rx="6" fill="#FFFFFF" stroke="#E4B7B2" stroke-width="1.2" />
+        <text x="99" y="178" text-anchor="middle" fill="#9E0B10" font-size="12" font-weight="600">事前 · 风险排查建档</text>
+        <rect x="195" y="156" width="170" height="36" rx="6" fill="#FFFFFF" stroke="#D99B26" stroke-width="1.2" />
+        <text x="280" y="178" text-anchor="middle" fill="#9A6700" font-size="12" font-weight="600">事中 · 节点留痕联审</text>
+        <rect x="376" y="156" width="170" height="36" rx="6" fill="#FFFFFF" stroke="#E4B7B2" stroke-width="1.2" />
+        <text x="461" y="178" text-anchor="middle" fill="#9E0B10" font-size="12" font-weight="600">事后 · 督查闭环销号</text>
+      `;
+
+      // 4. 清廉教育动态（前3条） & 阳光监督配置
+      const eduNews = db.edu.filter(e => e.type === "警示教育").slice(0, 3);
+      document.getElementById("bs-edu-list").innerHTML = eduNews.map(e => {
+        const shortDate = e.date.length >= 10 ? e.date.slice(5) : e.date;
+        return `
+          <div onclick="openBsModal('${e.title.replace(/'/g, "\\'")}', '活动日期：${e.date}\\n参与范围：${e.scope}\\n活动摘要：${e.summary.replace(/'/g, "\\'")}')" class="news-item cursor-pointer flex items-center gap-3 p-2 rounded-lg border border-[#C8161D]/10 bg-[#FFFCFA]">
+            ${thumbSvg(e.thumbKind)}
+            <div class="min-w-0 flex-1 space-y-1">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-sm font-semibold text-[#2B1212] truncate">${e.title}</span>
+                <span class="text-xs font-semibold text-[#C8161D] tabular-nums shrink-0">${shortDate}</span>
+              </div>
+              <p class="text-xs text-[#6B5353] truncate">${e.summary}</p>
+            </div>
+          </div>`;
+      }).join("");
+
+      document.getElementById("bs-supervision-info").innerHTML =
+        `监督专线：${db.supervision.phone} &nbsp;|&nbsp; 纪委邮箱：${db.supervision.email}`;
+
+      // 5. 参建各方廉洁责任落实
+      const units = db.edu.filter(e => e.type === "廉洁承诺");
+      document.getElementById("bs-units-list").innerHTML = units.map(u => `
+        <div class="rounded-lg border border-[#C8161D]/10 bg-[#FFFCFA] px-3 py-2 space-y-1.5">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-semibold text-[#2B1212]">${u.title}</span>
+            <div class="flex items-center gap-2">
+              <span class="text-[#6B5353] tabular-nums">${u.scope}</span>
+              <span class="px-1.5 py-0.5 rounded bg-[#DCFCE7] text-[#15803D] font-semibold">${u.rate || "100%"}</span>
+            </div>
+          </div>
+          <div class="h-2 rounded-full bg-[#F5E6E4] overflow-hidden"><div class="h-full rounded-full progress-red-gold w-full"></div></div>
+        </div>
+      `).join("");
+
+      // 6. 智慧党建屏联动（工作动态 + 党员概况）
+      document.getElementById("bs-party-news").innerHTML = db.news.slice(0, 4).map(n => `
+        <div class="p-2.5 rounded-lg border border-[#C8161D]/10 bg-[#FFFCFA] flex justify-between items-center">
+          <span class="font-semibold text-[#2B1212] truncate">${n.title}</span>
+          <span class="text-[#C8161D] font-semibold shrink-0 ml-2">${n.date.slice(5)}</span>
+        </div>`).join("");
+      document.getElementById("bs-member-count").innerHTML = `${db.members.length} <span class="text-xs font-normal">人</span>`;
+      document.getElementById("bs-member-cards").innerHTML = db.members.slice(0, 2).map(m => `
+        <div class="p-3 rounded-lg border border-[#D99B26]/40 bg-gradient-to-br from-[#FFFDF7] to-[#FFF2ED]">
+          <div class="text-sm font-bold text-[#C8161D]">${m.name}</div>
+          <div class="text-xs text-[#6B5353] mt-1">入党时间：${m.joinDate}</div>
+          <div class="text-xs text-[#8C5811] mt-1 truncate">格言：${m.motto}</div>
+        </div>`).join("");
+    }
+
+    function openBsModal(title, body) {
+      document.getElementById("bs-modal-title").textContent = title;
+      document.getElementById("bs-modal-body").textContent = body;
+      document.getElementById("bs-modal").classList.remove("hidden");
+    }
+    function closeBsModal() {
+      document.getElementById("bs-modal").classList.add("hidden");
+    }
+
+    function updateClock() {
+      const now = new Date();
+      const days = ["星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"];
+      const pad = n => String(n).padStart(2, "0");
+      document.getElementById("live-clock").textContent =
+        `${now.getFullYear()}年${pad(now.getMonth() + 1)}月${pad(now.getDate())}日 ${days[now.getDay()]} ${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    // 默认打开后台新增的「廉政风险台账管理」
+    selectMenu("risk");
+  </script>
+</body>
+</html>
